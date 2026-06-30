@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Guide to Sensors &amp; Testing — A. Kalle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #FBF7EC;
+  --paper:     #FFFFFF;
+  --ink:       #2D2A26;
+  --ink-soft:  #6B6660;
+  --coral:     #F86A4C;
+  --coral-l:   #FFE2D9;
+  --teal:      #0E8A87;
+  --teal-l:    #CFEEED;
+  --mustard:   #E8A626;
+  --mustard-l: #FCEBC9;
+  --blue:      #4862D3;
+  --blue-l:    #DCE2FA;
+  --pink:      #E0578E;
+  --pink-l:    #FCDDE8;
+  --mint:      #4FAD78;
+  --mint-l:    #D6EFE0;
+  --purple:    #8E5BC9;
+  --purple-l:  #EADCF8;
+  --display:   'Fredoka', system-ui, sans-serif;
+  --body:      'Nunito', system-ui, sans-serif;
+  --mono:      'JetBrains Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 56px 32px 120px;
+}
+
+/* ---------- COVER ---------- */
+.cover {
+  text-align: center;
+  padding: 32px 24px 72px;
+  position: relative;
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 14px;
+}
+
+.cover h1 {
+  font-family: var(--display);
+  font-size: clamp(48px, 7vw, 88px);
+  line-height: 0.95;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.cover h1 .amp { color: var(--coral); }
+.cover h1 .sensors { color: var(--teal); }
+
+.cover .dek {
+  font-family: var(--body);
+  font-size: 20px;
+  color: var(--ink-soft);
+  max-width: 620px;
+  margin: 20px auto 0;
+  font-weight: 500;
+}
+
+.cover-svg {
+  width: min(540px, 100%);
+  margin: 36px auto 0;
+  display: block;
+}
+
+/* ---------- SECTION ---------- */
+.section {
+  margin: 100px 0;
+  position: relative;
+}
+
+.section-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.section-eyebrow::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: currentColor;
+  opacity: 0.18;
+  border-radius: 2px;
+}
+
+.section h2 {
+  font-family: var(--display);
+  font-size: clamp(34px, 4.5vw, 52px);
+  line-height: 1.05;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  margin-bottom: 14px;
+}
+
+.section .lede {
+  font-family: var(--body);
+  font-size: 19px;
+  color: var(--ink-soft);
+  max-width: 720px;
+  margin-bottom: 40px;
+  font-weight: 500;
+}
+
+/* ---------- ACCURACY vs PRECISION ---------- */
+.bullseye-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 16px;
+}
+@media (max-width: 820px) { .bullseye-grid { grid-template-columns: repeat(2, 1fr); } }
+
+.bullseye-card {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  padding: 20px 18px 22px;
+  text-align: center;
+  box-shadow: 4px 4px 0 rgba(45, 42, 38, 0.08);
+}
+
+.bullseye-card svg { width: 100%; height: auto; max-width: 160px; margin: 0 auto 12px; display: block; }
+.bullseye-card .label {
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.bullseye-card .sub {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+  letter-spacing: 0.04em;
+}
+
+/* ---------- SENSOR CARDS ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 26px;
+}
+
+.card {
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 6px 6px 0 var(--card-shadow, rgba(45, 42, 38, 0.12));
+  display: flex;
+  flex-direction: column;
+}
+
+.card.coral   { --card-shadow: rgba(248, 106, 76, 0.35);  --card-accent: var(--coral);   --card-tint: var(--coral-l); }
+.card.teal    { --card-shadow: rgba(14, 138, 135, 0.35);  --card-accent: var(--teal);    --card-tint: var(--teal-l); }
+.card.pink    { --card-shadow: rgba(224, 87, 142, 0.35);  --card-accent: var(--pink);    --card-tint: var(--pink-l); }
+.card.mustard { --card-shadow: rgba(232, 166, 38, 0.35);  --card-accent: var(--mustard); --card-tint: var(--mustard-l); }
+.card.blue    { --card-shadow: rgba(72, 98, 211, 0.35);   --card-accent: var(--blue);    --card-tint: var(--blue-l); }
+.card.mint    { --card-shadow: rgba(79, 173, 120, 0.35);  --card-accent: var(--mint);    --card-tint: var(--mint-l); }
+.card.purple  { --card-shadow: rgba(142, 91, 201, 0.35);  --card-accent: var(--purple);  --card-tint: var(--purple-l); }
+
+.card-banner {
+  background: var(--card-accent);
+  color: white;
+  padding: 14px 20px 16px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.card-name {
+  font-family: var(--display);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.card-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.92;
+  padding: 4px 8px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 8px;
+}
+
+.card-illus {
+  background: var(--card-tint);
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 160px;
+  border-bottom: 2.5px solid var(--ink);
+}
+
+.card-illus svg { width: 100%; height: auto; max-width: 200px; max-height: 130px; display: block; }
+
+.card-body { padding: 18px 22px 22px; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  padding-bottom: 12px;
+  border-bottom: 1.5px dashed rgba(45,42,38,0.18);
+}
+
+.stat-row { display: flex; justify-content: space-between; gap: 10px; }
+.stat-label { color: var(--ink-soft); letter-spacing: 0.04em; }
+.stat-val { color: var(--ink); font-weight: 500; text-align: right; }
+
+.line {
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+.line strong { font-weight: 700; color: var(--card-accent); }
+
+.gotcha {
+  background: var(--card-tint);
+  padding: 12px 14px;
+  border-radius: 10px;
+  border-left: 4px solid var(--card-accent);
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+.gotcha .gotcha-label {
+  font-family: var(--display);
+  font-weight: 600;
+  color: var(--card-accent);
+  display: block;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  margin-bottom: 3px;
+  text-transform: uppercase;
+}
+
+.uses {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--ink-soft);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+/* ---------- SIGNAL CHAIN ---------- */
+.chain-wrap {
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 22px;
+  padding: 36px 30px 28px;
+  box-shadow: 6px 6px 0 rgba(45,42,38,0.12);
+}
+
+.chain-svg { width: 100%; height: auto; display: block; }
+
+.chain-notes {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  text-align: center;
+}
+.chain-notes strong { color: var(--ink); font-family: var(--body); font-weight: 700; display:block; margin-bottom: 4px; font-size: 11px;}
+@media (max-width: 760px) { .chain-notes { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---------- WATCH OUT ---------- */
+.gotchas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+}
+
+.gotcha-card {
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
+  padding: 22px 22px 22px;
+  position: relative;
+  box-shadow: 5px 5px 0 rgba(45,42,38,0.1);
+}
+
+.gotcha-num {
+  font-family: var(--display);
+  font-size: 64px;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--card-accent);
+  float: right;
+  margin: -8px -4px 0 12px;
+  opacity: 0.95;
+}
+
+.gotcha-card.coral   { --card-accent: var(--coral); }
+.gotcha-card.teal    { --card-accent: var(--teal); }
+.gotcha-card.pink    { --card-accent: var(--pink); }
+.gotcha-card.mustard { --card-accent: var(--mustard); }
+.gotcha-card.blue    { --card-accent: var(--blue); }
+
+.gotcha-card h3 {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+
+.gotcha-card .fix {
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: var(--bg);
+  border-radius: 10px;
+  font-size: 14.5px;
+}
+
+.gotcha-card .fix strong {
+  font-family: var(--display);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--card-accent);
+  display: block;
+  margin-bottom: 3px;
+}
+
+/* ---------- UNCERTAINTY ---------- */
+.two-step {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: stretch;
+}
+@media (max-width: 760px) { .two-step { grid-template-columns: 1fr; } }
+
+.step-card {
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
+  padding: 26px;
+  box-shadow: 5px 5px 0 rgba(45,42,38,0.1);
+}
+
+.step-card.mint   { border-color: var(--ink); box-shadow: 5px 5px 0 rgba(79,173,120,0.35); }
+.step-card.purple { border-color: var(--ink); box-shadow: 5px 5px 0 rgba(142,91,201,0.35); }
+
+.step-card svg { width: 100%; max-width: 180px; height: auto; display: block; margin-bottom: 16px; }
+
+.step-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.step-card.mint .step-label { color: var(--mint); }
+.step-card.purple .step-label { color: var(--purple); }
+
+.step-card h3 {
+  font-family: var(--display);
+  font-size: 26px;
+  font-weight: 600;
+  margin: 4px 0 12px;
+}
+
+.expanded-uncertainty {
+  margin-top: 28px;
+  padding: 22px 26px;
+  background: var(--ink);
+  color: white;
+  border-radius: 16px;
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.5;
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.expanded-uncertainty .eq {
+  font-family: var(--mono);
+  font-size: 18px;
+  background: rgba(255,255,255,0.12);
+  padding: 8px 16px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+.expanded-uncertainty strong { color: var(--mustard); font-weight: 700; }
+
+/* ---------- FOOTER ---------- */
+footer {
+  margin-top: 100px;
+  padding: 36px 30px;
+  background: var(--ink);
+  color: white;
+  border-radius: 22px;
+  text-align: center;
+}
+
+footer .stamp {
+  font-family: var(--display);
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--mustard);
+  margin-bottom: 8px;
+}
+
+footer p {
+  font-size: 15.5px;
+  max-width: 540px;
+  margin: 0 auto;
+  opacity: 0.85;
+}
+
+footer .ref-link {
+  display: inline-block;
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--mustard);
+  letter-spacing: 0.04em;
+}
+
+/* ---------- SVG defaults ---------- */
+.s-ink     { stroke: var(--ink); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-ink-fat { stroke: var(--ink); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-soft    { stroke: var(--ink); stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; opacity: 0.6; }
+.f-ink     { fill: var(--ink); stroke: none; }
+.f-white   { fill: white; stroke: var(--ink); stroke-width: 2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ============== COVER ============== -->
+<header class="cover">
+  <p class="eyebrow">Companion to test-engineer prep · A. Kalle</p>
+  <h1>A field guide to<br><span class="sensors">sensors</span> <span class="amp">&amp;</span> testing</h1>
+  <p class="dek">The bright, visual version of the dense reference doc. Built for re-learning the things you forgot from class, in a form your brain will actually pick back up.</p>
+  <svg class="cover-svg" viewBox="0 0 540 240" xmlns="http://www.w3.org/2000/svg">
+    <!-- Decorative sensor sketches -->
+    <!-- Thermocouple bead with rays -->
+    <g transform="translate(70, 120)">
+      <line class="s-ink-fat" x1="-40" y1="40" x2="-5" y2="0" stroke="#F86A4C"/>
+      <line class="s-ink-fat" x1="40" y1="40" x2="5" y2="0" stroke="#4862D3"/>
+      <circle cx="0" cy="-2" r="9" fill="#F2B33D" stroke="#2D2A26" stroke-width="2.5"/>
+      <!-- rays -->
+      <line class="s-ink" x1="0" y1="-22" x2="0" y2="-30"/>
+      <line class="s-ink" x1="14" y1="-14" x2="20" y2="-20"/>
+      <line class="s-ink" x1="-14" y1="-14" x2="-20" y2="-20"/>
+      <line class="s-ink" x1="18" y1="0" x2="26" y2="0"/>
+      <line class="s-ink" x1="-18" y1="0" x2="-26" y2="0"/>
+    </g>
+    <!-- Pressure gauge -->
+    <g transform="translate(270, 120)">
+      <circle cx="0" cy="-5" r="38" fill="#CFEEED" stroke="#2D2A26" stroke-width="2.5"/>
+      <circle cx="0" cy="-5" r="30" fill="white" stroke="#2D2A26" stroke-width="1.5"/>
+      <!-- Tick marks -->
+      <line class="s-ink" x1="0" y1="-32" x2="0" y2="-28"/>
+      <line class="s-ink" x1="22" y1="-15" x2="19" y2="-13"/>
+      <line class="s-ink" x1="-22" y1="-15" x2="-19" y2="-13"/>
+      <line class="s-ink" x1="22" y1="5" x2="19" y2="3"/>
+      <line class="s-ink" x1="-22" y1="5" x2="-19" y2="3"/>
+      <!-- Needle -->
+      <line x1="0" y1="-5" x2="14" y2="-22" stroke="#F86A4C" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="0" cy="-5" r="3" class="f-ink"/>
+      <!-- Stem -->
+      <rect x="-6" y="32" width="12" height="14" fill="#2D2A26"/>
+    </g>
+    <!-- IR camera looking at hot blob -->
+    <g transform="translate(450, 120)">
+      <!-- Camera body -->
+      <rect x="-30" y="-12" width="36" height="26" rx="4" fill="#E0578E" stroke="#2D2A26" stroke-width="2.5"/>
+      <circle cx="14" cy="1" r="8" fill="#FCDDE8" stroke="#2D2A26" stroke-width="2"/>
+      <circle cx="14" cy="1" r="3" class="f-ink"/>
+      <!-- IR waves -->
+      <path class="s-ink" d="M 30 -8 Q 38 -2 30 4" stroke="#F86A4C"/>
+      <path class="s-ink" d="M 38 -12 Q 50 -2 38 8" stroke="#F86A4C"/>
+      <!-- Hot object -->
+      <circle cx="58" cy="0" r="10" fill="#F86A4C" stroke="#2D2A26" stroke-width="2"/>
+      <line class="s-ink" x1="58" y1="-15" x2="58" y2="-22"/>
+      <line class="s-ink" x1="68" y1="-10" x2="72" y2="-15"/>
+      <line class="s-ink" x1="48" y1="-10" x2="44" y2="-15"/>
+    </g>
+  </svg>
+</header>
+
+<!-- ============== ACCURACY vs PRECISION ============== -->
+<section class="section">
+  <p class="section-eyebrow">Chapter 1</p>
+  <h2>Accuracy vs. Precision</h2>
+  <p class="lede">Most people mix these up. They're not the same thing — and the difference matters every time someone asks how good your measurement is.</p>
+
+  <div class="bullseye-grid">
+
+    <div class="bullseye-card">
+      <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="80" cy="80" r="70" fill="white" stroke="#2D2A26" stroke-width="2"/>
+        <circle cx="80" cy="80" r="50" fill="#FCEBC9" stroke="#2D2A26" stroke-width="1.5"/>
+        <circle cx="80" cy="80" r="30" fill="#FFE2D9" stroke="#2D2A26" stroke-width="1.5"/>
+        <circle cx="80" cy="80" r="14" fill="#F86A4C" stroke="#2D2A26" stroke-width="1.5"/>
+        <!-- Tight cluster on center -->
+        <circle cx="79" cy="80" r="4" fill="#2D2A26"/>
+        <circle cx="82" cy="78" r="4" fill="#2D2A26"/>
+        <circle cx="80" cy="82" r="4" fill="#2D2A26"/>
+        <circle cx="83" cy="83" r="4" fill="#2D2A26"/>
+        <circle cx="78" cy="78" r="4" fill="#2D2A26"/>
+      </svg>
+      <p class="label">Accurate &amp; precise</p>
+      <p class="sub">the ideal</p>
+    </div>
+
+    <div class="bullseye-card">
+      <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="80" cy="80" r="70" fill="white" stroke="#2D2A26" stroke-width="2"/>
+        <circle cx="80" cy="80" r="50" fill="#FCEBC9" stroke="#2D2A26" stroke-width="1.5"/>
+        <circle cx="80" cy="80" r="30" fill="#FFE2D9" stroke="#2D2A26" stroke-width="1.5"/>
+        <circle cx="80" cy="80" r="14" fill="#F86A4C" stroke="#2D2A26" stroke-width="1.5"/>
+        <!-- Tight cluster offset to upper left -->
+        <circle cx="55" cy="55" r="4" fill="#2D2A26"/>
+        <circle cx="58" cy="58" r="4" fill="#2D2A26"/>
+        <circle cx="55" cy="60" r="4" fill="#2D2A26"/>
+        <circle cx="60" cy="55" r="4" fill="#2D2A26"/>
+        <circle cx="57" cy="62" r="4" fill="#2D2A26"/>
+      </svg>
+      <p class="label">Precise, not accurate</p>
+      <p class="sub">consistent bias</p>
+    </div>
+
+    <div class="bullseye-card">
+      <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="80" cy="80" r="70" fill="white" stroke="#2D2A26" stroke-width="2"/>
+        <circle cx="80" cy="80" r="50" fill="#FCEBC9" stroke="#2D2A26" stroke-width="1.5"/>
+        <circle cx="80" cy="80" r="30" fill="#FFE2D9" stroke="#2D2A26" stroke-width="1.5"/>
+        <circle cx="80" cy="80" r="14" fill="#F86A4C" stroke="#2D2A26" stroke-width="1.5"/>
+        <!-- Scattered around center -->
+        <circle cx="62" cy="80" r="4" fill="#2D2A26"/>
+        <circle cx="95" cy="65" r="4" fill="#2D2A26"/>
+        <circle cx="80" cy="100" r="4" fill="#2D2A26"/>
+        <circle cx="100" cy="92" r="4" fill="#2D2A26"/>
+        <circle cx="68" cy="60" r="4" fill="#2D2A26"/>
+      </svg>
+      <p class="label">Accurate, not precise</p>
+      <p class="sub">scatter; mean is right</p>
+    </div>
+
+    <div class="bullseye-card">
+      <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="80" cy="80" r="70" fill="white" stroke="#2D2A26" stroke-width="2"/>
+        <circle cx="80" cy="80" r="50" fill="#FCEBC9" stroke="#2D2A26" stroke-width="1.5"/>
+        <circle cx="80" cy="80" r="30" fill="#FFE2D9" stroke="#2D2A26" stroke-width="1.5"/>
+        <circle cx="80" cy="80" r="14" fill="#F86A4C" stroke="#2D2A26" stroke-width="1.5"/>
+        <!-- Scattered off-center -->
+        <circle cx="44" cy="48" r="4" fill="#2D2A26"/>
+        <circle cx="110" cy="55" r="4" fill="#2D2A26"/>
+        <circle cx="48" cy="115" r="4" fill="#2D2A26"/>
+        <circle cx="118" cy="120" r="4" fill="#2D2A26"/>
+        <circle cx="35" cy="80" r="4" fill="#2D2A26"/>
+      </svg>
+      <p class="label">Neither</p>
+      <p class="sub">go home, recalibrate</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============== SENSOR ZOO ============== -->
+<section class="section">
+  <p class="section-eyebrow">Chapter 2 — the cast of characters</p>
+  <h2>The sensor zoo</h2>
+  <p class="lede">Seven sensors that show up in nearly every thermal lab. Each one has a job it does well, a job you should never give it, and a quirk that has cost some engineer somewhere a week of debug.</p>
+
+  <div class="card-grid">
+
+    <!-- THERMOCOUPLE -->
+    <article class="card coral">
+      <div class="card-banner">
+        <span class="card-name">Thermocouple</span>
+        <span class="card-tag">TC</span>
+      </div>
+      <div class="card-illus">
+        <svg viewBox="0 0 200 130" xmlns="http://www.w3.org/2000/svg">
+          <!-- Two wires meeting -->
+          <path d="M 30 110 Q 60 90 90 65" stroke="#F86A4C" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M 170 110 Q 140 90 110 65" stroke="#4862D3" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <!-- Junction bead -->
+          <circle cx="100" cy="60" r="12" fill="#F2B33D" stroke="#2D2A26" stroke-width="2.5"/>
+          <!-- Heat rays -->
+          <line class="s-ink" x1="100" y1="40" x2="100" y2="30"/>
+          <line class="s-ink" x1="118" y1="50" x2="126" y2="44"/>
+          <line class="s-ink" x1="82" y1="50" x2="74" y2="44"/>
+          <line class="s-ink" x1="125" y1="65" x2="135" y2="65"/>
+          <line class="s-ink" x1="75" y1="65" x2="65" y2="65"/>
+          <!-- voltage label -->
+          <text x="100" y="120" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#2D2A26">µV ∝ ΔT</text>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="stats">
+          <div class="stat-row"><span class="stat-label">Range</span><span class="stat-val">−200 to 1600 °C</span></div>
+          <div class="stat-row"><span class="stat-label">Accuracy</span><span class="stat-val">±1–2 °C</span></div>
+          <div class="stat-row"><span class="stat-label">Response</span><span class="stat-val">ms (small bead)</span></div>
+          <div class="stat-row"><span class="stat-label">Cost</span><span class="stat-val">$</span></div>
+        </div>
+        <p class="line">Two different metals welded at a junction. <strong>The voltage is proportional to the temperature difference</strong> between the junction and the wire's far end. (Seebeck effect.)</p>
+        <div class="gotcha">
+          <span class="gotcha-label">⚠ Watch out</span>
+          The DAQ has to know its <em>own</em> terminal temperature to give you an absolute reading. That's "cold junction compensation" — and it's the biggest error source most people forget about.
+        </div>
+        <p class="uses">Default for: anything hot, anything fast, anywhere</p>
+      </div>
+    </article>
+
+    <!-- RTD -->
+    <article class="card teal">
+      <div class="card-banner">
+        <span class="card-name">RTD</span>
+        <span class="card-tag">PT100</span>
+      </div>
+      <div class="card-illus">
+        <svg viewBox="0 0 200 130" xmlns="http://www.w3.org/2000/svg">
+          <!-- Sheath -->
+          <rect x="40" y="50" width="130" height="34" rx="17" fill="white" stroke="#2D2A26" stroke-width="2.5"/>
+          <!-- Coil inside (zigzag) -->
+          <path d="M 55 67 L 60 60 L 65 74 L 70 60 L 75 74 L 80 60 L 85 74 L 90 60 L 95 74 L 100 60 L 105 74 L 110 60 L 115 74 L 120 60 L 125 74 L 130 60 L 135 74 L 140 60 L 145 74 L 150 67" stroke="#0E8A87" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Four lead wires -->
+          <line class="s-ink" x1="170" y1="58" x2="190" y2="50"/>
+          <line class="s-ink" x1="170" y1="64" x2="190" y2="62"/>
+          <line class="s-ink" x1="170" y1="70" x2="190" y2="72"/>
+          <line class="s-ink" x1="170" y1="76" x2="190" y2="84"/>
+          <text x="105" y="40" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#0E8A87" font-weight="bold">100 Ω @ 0°C</text>
+          <text x="195" y="105" text-anchor="end" font-family="JetBrains Mono" font-size="9" fill="#2D2A26">4-wire</text>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="stats">
+          <div class="stat-row"><span class="stat-label">Range</span><span class="stat-val">−200 to 850 °C</span></div>
+          <div class="stat-row"><span class="stat-label">Accuracy</span><span class="stat-val">±0.1 °C</span></div>
+          <div class="stat-row"><span class="stat-label">Response</span><span class="stat-val">Slow (larger mass)</span></div>
+          <div class="stat-row"><span class="stat-label">Cost</span><span class="stat-val">$$</span></div>
+        </div>
+        <p class="line">A platinum coil whose <strong>resistance changes nearly linearly with temperature</strong>. More accurate and more stable than a TC, but slower and pricier.</p>
+        <div class="gotcha">
+          <span class="gotcha-label">⚠ The wire-count question</span>
+          2-wire includes lead resistance in the reading. <strong>3-wire</strong> cancels most of it. <strong>4-wire (Kelvin)</strong> cancels it completely. The classic interview question — know all three.
+        </div>
+        <p class="uses">Default for: precision lab work, calibration baths</p>
+      </div>
+    </article>
+
+    <!-- THERMISTOR -->
+    <article class="card pink">
+      <div class="card-banner">
+        <span class="card-name">Thermistor</span>
+        <span class="card-tag">NTC</span>
+      </div>
+      <div class="card-illus">
+        <svg viewBox="0 0 200 130" xmlns="http://www.w3.org/2000/svg">
+          <!-- Bead -->
+          <circle cx="100" cy="65" r="22" fill="#E0578E" stroke="#2D2A26" stroke-width="2.5"/>
+          <!-- Highlight -->
+          <ellipse cx="92" cy="58" rx="6" ry="4" fill="#FCDDE8"/>
+          <!-- Two leads -->
+          <line x1="80" y1="80" x2="60" y2="110" stroke="#2D2A26" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="120" y1="80" x2="140" y2="110" stroke="#2D2A26" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Decreasing-R curve to the right -->
+          <g transform="translate(155, 35)">
+            <line x1="0" y1="0" x2="0" y2="50" class="s-ink" stroke-width="1.5"/>
+            <line x1="0" y1="50" x2="35" y2="50" class="s-ink" stroke-width="1.5"/>
+            <path d="M 2 5 Q 10 8 18 22 Q 26 40 33 48" stroke="#E0578E" stroke-width="2.5" fill="none"/>
+            <text x="-2" y="-3" font-family="JetBrains Mono" font-size="8" fill="#2D2A26" text-anchor="end">R</text>
+            <text x="38" y="53" font-family="JetBrains Mono" font-size="8" fill="#2D2A26">T</text>
+          </g>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="stats">
+          <div class="stat-row"><span class="stat-label">Range</span><span class="stat-val">−100 to 300 °C</span></div>
+          <div class="stat-row"><span class="stat-label">Accuracy</span><span class="stat-val">±0.05 °C local</span></div>
+          <div class="stat-row"><span class="stat-label">Response</span><span class="stat-val">Fast</span></div>
+          <div class="stat-row"><span class="stat-label">Cost</span><span class="stat-val">$</span></div>
+        </div>
+        <p class="line">A tiny semiconductor bead with <strong>huge sensitivity over a narrow range</strong>. Nonlinear (Steinhart-Hart equation). The temperature sensor inside your fridge and your medical thermometer.</p>
+        <div class="gotcha">
+          <span class="gotcha-label">⚠ Watch out</span>
+          Range is the catch. Use within 0–100 °C, you'll love it. Push above 200 °C and stability degrades fast.
+        </div>
+        <p class="uses">Default for: HVAC, medical, electronics — narrow ranges</p>
+      </div>
+    </article>
+
+    <!-- IR THERMOMETRY -->
+    <article class="card mustard">
+      <div class="card-banner">
+        <span class="card-name">IR camera</span>
+        <span class="card-tag">non-contact</span>
+      </div>
+      <div class="card-illus">
+        <svg viewBox="0 0 200 130" xmlns="http://www.w3.org/2000/svg">
+          <!-- Camera body -->
+          <rect x="20" y="50" width="60" height="44" rx="6" fill="#E8A626" stroke="#2D2A26" stroke-width="2.5"/>
+          <!-- Lens -->
+          <circle cx="88" cy="72" r="14" fill="#FCEBC9" stroke="#2D2A26" stroke-width="2.5"/>
+          <circle cx="88" cy="72" r="5" fill="#2D2A26"/>
+          <!-- Strap -->
+          <rect x="35" y="46" width="20" height="6" rx="2" fill="#2D2A26"/>
+          <!-- IR waves emanating from hot object -->
+          <path d="M 130 72 Q 120 68 110 72" stroke="#F86A4C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M 138 64 Q 122 56 110 60" stroke="#F86A4C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M 138 80 Q 122 88 110 84" stroke="#F86A4C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- Hot object -->
+          <circle cx="160" cy="72" r="14" fill="#F86A4C" stroke="#2D2A26" stroke-width="2.5"/>
+          <!-- heat marks -->
+          <line x1="160" y1="48" x2="160" y2="40" class="s-ink"/>
+          <line x1="175" y1="52" x2="180" y2="46" class="s-ink"/>
+          <line x1="145" y1="52" x2="140" y2="46" class="s-ink"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="stats">
+          <div class="stat-row"><span class="stat-label">Range</span><span class="stat-val">−40 to 2000 °C</span></div>
+          <div class="stat-row"><span class="stat-label">Accuracy</span><span class="stat-val">±2 °C (best case)</span></div>
+          <div class="stat-row"><span class="stat-label">Response</span><span class="stat-val">Real-time 2D</span></div>
+          <div class="stat-row"><span class="stat-label">Cost</span><span class="stat-val">$$$</span></div>
+        </div>
+        <p class="line">Reads the thermal radiation a surface emits and infers temperature. <strong>Sees the whole field at once</strong> — invaluable for moving parts, plasma-facing surfaces, electronics scans.</p>
+        <div class="gotcha">
+          <span class="gotcha-label">⚠ The emissivity trap</span>
+          A shiny aluminum surface at 100 °C reads more like 30 °C — most of what you see is reflected room temp. <strong>Lab trick:</strong> paint a small black spot (ε ≈ 0.95) and aim there.
+        </div>
+        <p class="uses">Default for: field surveys, moving targets, 2D maps</p>
+      </div>
+    </article>
+
+    <!-- HEAT FLUX SENSOR -->
+    <article class="card blue">
+      <div class="card-banner">
+        <span class="card-name">Heat flux gauge</span>
+        <span class="card-tag">W/cm²</span>
+      </div>
+      <div class="card-illus">
+        <svg viewBox="0 0 200 130" xmlns="http://www.w3.org/2000/svg">
+          <!-- Outer water-cooled ring (Gardon) -->
+          <circle cx="100" cy="65" r="40" fill="#DCE2FA" stroke="#2D2A26" stroke-width="2.5"/>
+          <!-- Inner disc -->
+          <circle cx="100" cy="65" r="28" fill="white" stroke="#2D2A26" stroke-width="2"/>
+          <!-- Center TC -->
+          <circle cx="100" cy="65" r="4" fill="#F2B33D" stroke="#2D2A26" stroke-width="1.5"/>
+          <!-- Water cooling tubes -->
+          <line x1="40" y1="55" x2="60" y2="58" stroke="#4862D3" stroke-width="4" stroke-linecap="round"/>
+          <line x1="40" y1="75" x2="60" y2="72" stroke="#4862D3" stroke-width="4" stroke-linecap="round"/>
+          <line x1="140" y1="58" x2="160" y2="55" stroke="#4862D3" stroke-width="4" stroke-linecap="round"/>
+          <line x1="140" y1="72" x2="160" y2="75" stroke="#4862D3" stroke-width="4" stroke-linecap="round"/>
+          <text x="100" y="120" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#2D2A26">Gardon gauge</text>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="stats">
+          <div class="stat-row"><span class="stat-label">Range</span><span class="stat-val">Up to MW/m²</span></div>
+          <div class="stat-row"><span class="stat-label">Accuracy</span><span class="stat-val">±3–5%</span></div>
+          <div class="stat-row"><span class="stat-label">Response</span><span class="stat-val">ms (thin-film) to s</span></div>
+          <div class="stat-row"><span class="stat-label">Cost</span><span class="stat-val">$$$</span></div>
+        </div>
+        <p class="line">Measures <strong>how much heat is flowing per unit area</strong> through a surface. A foil disc with a thermocouple at the centre and a water-cooled rim — radial ΔT is proportional to flux.</p>
+        <div class="gotcha">
+          <span class="gotcha-label">⚠ Watch out</span>
+          Soot, dust, oxidation on the sensing face will quietly change its absorptivity and drift the reading. Clean before each test.
+        </div>
+        <p class="uses">Default for: rocket plumes, divertor PFCs, fire research</p>
+      </div>
+    </article>
+
+    <!-- PRESSURE TRANSDUCER -->
+    <article class="card mint">
+      <div class="card-banner">
+        <span class="card-name">Pressure xducer</span>
+        <span class="card-tag">PT</span>
+      </div>
+      <div class="card-illus">
+        <svg viewBox="0 0 200 130" xmlns="http://www.w3.org/2000/svg">
+          <!-- Body -->
+          <rect x="55" y="40" width="90" height="50" rx="6" fill="#4FAD78" stroke="#2D2A26" stroke-width="2.5"/>
+          <!-- Diaphragm representation -->
+          <ellipse cx="100" cy="65" rx="22" ry="6" fill="white" stroke="#2D2A26" stroke-width="1.5"/>
+          <!-- Pressure arrows -->
+          <line x1="100" y1="22" x2="100" y2="38" stroke="#F86A4C" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="96,32 100,40 104,32" fill="#F86A4C"/>
+          <line x1="78" y1="22" x2="78" y2="38" stroke="#F86A4C" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="74,32 78,40 82,32" fill="#F86A4C"/>
+          <line x1="122" y1="22" x2="122" y2="38" stroke="#F86A4C" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="118,32 122,40 126,32" fill="#F86A4C"/>
+          <!-- Signal wire out -->
+          <line x1="155" y1="65" x2="180" y2="65" stroke="#2D2A26" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="100" y="108" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#2D2A26">P → mV</text>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="stats">
+          <div class="stat-row"><span class="stat-label">Range</span><span class="stat-val">Vacuum → kbar</span></div>
+          <div class="stat-row"><span class="stat-label">Accuracy</span><span class="stat-val">±0.1–0.5% FS</span></div>
+          <div class="stat-row"><span class="stat-label">Response</span><span class="stat-val">Fast (kHz+)</span></div>
+          <div class="stat-row"><span class="stat-label">Cost</span><span class="stat-val">$$</span></div>
+        </div>
+        <p class="line">A diaphragm deflects under pressure; a strain gauge or capacitor on the back picks up the deflection. <strong>Choose absolute / gauge / differential</strong> based on what you reference against.</p>
+        <div class="gotcha">
+          <span class="gotcha-label">⚠ Watch out</span>
+          They all drift with temperature. ONE overpressure event past the burst rating ruins the diaphragm forever — even after you back the pressure off.
+        </div>
+        <p class="uses">Default for: vacuum chambers, flow loops, propellant lines</p>
+      </div>
+    </article>
+
+    <!-- FLOW METER -->
+    <article class="card purple">
+      <div class="card-banner">
+        <span class="card-name">Flow meter</span>
+        <span class="card-tag">ṁ or Q</span>
+      </div>
+      <div class="card-illus">
+        <svg viewBox="0 0 200 130" xmlns="http://www.w3.org/2000/svg">
+          <!-- Pipe -->
+          <rect x="20" y="50" width="160" height="36" fill="#EADCF8" stroke="#2D2A26" stroke-width="2.5"/>
+          <!-- Coriolis U-tube -->
+          <path d="M 70 86 Q 70 30 100 30 Q 130 30 130 86" stroke="#8E5BC9" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <!-- Flow arrows -->
+          <line x1="30" y1="68" x2="55" y2="68" stroke="#2D2A26" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="50,64 58,68 50,72" fill="#2D2A26"/>
+          <line x1="145" y1="68" x2="170" y2="68" stroke="#2D2A26" stroke-width="2.5" stroke-linecap="round"/>
+          <polygon points="165,64 173,68 165,72" fill="#2D2A26"/>
+          <!-- Vibration indicators -->
+          <path d="M 92 22 Q 96 18 100 22" stroke="#F86A4C" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M 100 22 Q 104 18 108 22" stroke="#F86A4C" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <text x="100" y="112" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#2D2A26">Coriolis · ṁ direct</text>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="stats">
+          <div class="stat-row"><span class="stat-label">Coriolis</span><span class="stat-val">±0.1% mass flow</span></div>
+          <div class="stat-row"><span class="stat-label">Turbine</span><span class="stat-val">±0.5–1% volume</span></div>
+          <div class="stat-row"><span class="stat-label">Ultrasonic</span><span class="stat-val">±0.5–1% volume</span></div>
+          <div class="stat-row"><span class="stat-label">Orifice ΔP</span><span class="stat-val">±2–5% volume</span></div>
+        </div>
+        <p class="line">A family, not one device. Coriolis is the gold standard (measures mass directly via tube vibration phase shift). Turbine, ultrasonic, vortex, and orifice-ΔP <strong>all measure volume</strong> — multiply by density to get mass.</p>
+        <div class="gotcha">
+          <span class="gotcha-label">⚠ Watch out</span>
+          Every flow meter needs <strong>~10 pipe diameters of straight run</strong> upstream to hit its spec. Reality is usually less, and the accuracy gets worse without anyone noticing.
+        </div>
+        <p class="uses">Default for: any test rig where the answer depends on ṁ</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============== SIGNAL CHAIN ============== -->
+<section class="section">
+  <p class="section-eyebrow">Chapter 3 — from sensor to number</p>
+  <h2>The signal chain</h2>
+  <p class="lede">Between the sensor and the value on your screen lives a chain of five things that can each ruin your data. Know what each stage does — and what it can lie about.</p>
+
+  <div class="chain-wrap">
+    <svg class="chain-svg" viewBox="0 0 1100 230" xmlns="http://www.w3.org/2000/svg">
+      <!-- Connecting line -->
+      <line x1="115" y1="115" x2="985" y2="115" stroke="#2D2A26" stroke-width="3" stroke-dasharray="6 6" opacity="0.4"/>
+
+      <!-- Stage 1: Sensor -->
+      <g transform="translate(110, 115)">
+        <circle cx="0" cy="0" r="50" fill="#F86A4C" stroke="#2D2A26" stroke-width="3"/>
+        <text x="0" y="6" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="14" fill="white">SENSOR</text>
+        <text x="0" y="-72" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#2D2A26" font-weight="bold">1</text>
+        <text x="0" y="85" text-anchor="middle" font-family="Nunito" font-size="12" fill="#2D2A26">generates µV / mΩ / mA</text>
+      </g>
+
+      <!-- Arrow -->
+      <polygon points="180,108 195,115 180,122" fill="#2D2A26"/>
+
+      <!-- Stage 2: Leads -->
+      <g transform="translate(330, 115)">
+        <rect x="-50" y="-30" width="100" height="60" rx="10" fill="#FCEBC9" stroke="#2D2A26" stroke-width="3"/>
+        <text x="0" y="6" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="14" fill="#2D2A26">LEADS</text>
+        <text x="0" y="-52" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#2D2A26" font-weight="bold">2</text>
+        <text x="0" y="65" text-anchor="middle" font-family="Nunito" font-size="12" fill="#2D2A26">pick up EMI, voltage drop</text>
+      </g>
+
+      <!-- Arrow -->
+      <polygon points="400,108 415,115 400,122" fill="#2D2A26"/>
+
+      <!-- Stage 3: Conditioner -->
+      <g transform="translate(550, 115)">
+        <rect x="-50" y="-30" width="100" height="60" rx="10" fill="#CFEEED" stroke="#2D2A26" stroke-width="3"/>
+        <text x="0" y="-1" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="13" fill="#2D2A26">COND.</text>
+        <text x="0" y="14" text-anchor="middle" font-family="Fredoka" font-weight="500" font-size="11" fill="#2D2A26">amp · filter</text>
+        <text x="0" y="-52" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#2D2A26" font-weight="bold">3</text>
+        <text x="0" y="65" text-anchor="middle" font-family="Nunito" font-size="12" fill="#2D2A26">amplify, filter, isolate</text>
+      </g>
+
+      <!-- Arrow -->
+      <polygon points="620,108 635,115 620,122" fill="#2D2A26"/>
+
+      <!-- Stage 4: ADC -->
+      <g transform="translate(770, 115)">
+        <rect x="-50" y="-30" width="100" height="60" rx="10" fill="#DCE2FA" stroke="#2D2A26" stroke-width="3"/>
+        <text x="0" y="-1" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="14" fill="#2D2A26">ADC</text>
+        <text x="0" y="14" text-anchor="middle" font-family="Fredoka" font-weight="500" font-size="10" fill="#2D2A26">16 / 24 bit</text>
+        <text x="0" y="-52" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#2D2A26" font-weight="bold">4</text>
+        <text x="0" y="65" text-anchor="middle" font-family="Nunito" font-size="12" fill="#2D2A26">sample &amp; digitise</text>
+      </g>
+
+      <!-- Arrow -->
+      <polygon points="840,108 855,115 840,122" fill="#2D2A26"/>
+
+      <!-- Stage 5: DAQ -->
+      <g transform="translate(985, 115)">
+        <circle cx="0" cy="0" r="50" fill="#8E5BC9" stroke="#2D2A26" stroke-width="3"/>
+        <text x="0" y="-3" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="13" fill="white">DAQ</text>
+        <text x="0" y="14" text-anchor="middle" font-family="Fredoka" font-weight="500" font-size="11" fill="white">software</text>
+        <text x="0" y="-72" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#2D2A26" font-weight="bold">5</text>
+        <text x="0" y="85" text-anchor="middle" font-family="Nunito" font-size="12" fill="#2D2A26">timestamp &amp; log</text>
+      </g>
+    </svg>
+
+    <div class="chain-notes">
+      <div><strong>1 · Sensor</strong>µV-scale signal — fragile, slow</div>
+      <div><strong>2 · Leads</strong>Twisted shielded pair, ground at one end only</div>
+      <div><strong>3 · Conditioner</strong>Amplify ×100–1000, low-pass below Nyquist</div>
+      <div><strong>4 · ADC</strong>Sample ≥ 5× the fastest signal you care about</div>
+      <div><strong>5 · Software</strong>Timestamp, average, save raw + processed</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== WATCH OUT ============== -->
+<section class="section">
+  <p class="section-eyebrow">Chapter 4 — bad days in the lab</p>
+  <h2>Watch out!</h2>
+  <p class="lede">Five debugging stories that will happen to you eventually. The faster you recognise them, the less time you'll spend doubting your physics.</p>
+
+  <div class="gotchas-grid">
+
+    <div class="gotcha-card coral">
+      <span class="gotcha-num">1</span>
+      <h3>The ground loop</h3>
+      <p>Two grounded instruments connected by a signal cable. Current flows through the cable shield. You see a clean 60 Hz wobble on every TC channel, locked to the building mains.</p>
+      <div class="fix">
+        <strong>Fix</strong>
+        Use isolation amplifiers. Ground the cable shield at <em>one end only</em>. Never both.
+      </div>
+    </div>
+
+    <div class="gotcha-card teal">
+      <span class="gotcha-num">2</span>
+      <h3>Lead-wire conduction</h3>
+      <p>Measuring a small sample with a fat thermocouple. The wire conducts heat OUT of the sample, faster than the sample can re-heat it. Your "sample" temperature is actually a mix of sample and ambient.</p>
+      <div class="fix">
+        <strong>Fix</strong>
+        Thin wires (28-gauge or smaller). Thermal-anchor a length of wire along an isotherm before exiting.
+      </div>
+    </div>
+
+    <div class="gotcha-card mustard">
+      <span class="gotcha-num">3</span>
+      <h3>The mixed-type chain</h3>
+      <p>Someone before you ran out of K-type extension wire and used standard copper instead. Every transition is now an uncalibrated thermoelectric junction. Readings are off by an amount that depends on the room temperature at each splice.</p>
+      <div class="fix">
+        <strong>Fix</strong>
+        Use the same wire (or proper extension grade) all the way to the DAQ. No exceptions.
+      </div>
+    </div>
+
+    <div class="gotcha-card blue">
+      <span class="gotcha-num">4</span>
+      <h3>The IR mirror</h3>
+      <p>You point an IR camera at polished aluminum at 200 °C. The camera reads 35 °C — basically the room. The metal's emissivity is ~0.05, so you're seeing reflected room radiation, not emitted radiation from the part.</p>
+      <div class="fix">
+        <strong>Fix</strong>
+        Paint a small black spot (ε ≈ 0.95) and aim there. Or tape on high-emissivity vinyl. Or use a contact sensor.
+      </div>
+    </div>
+
+    <div class="gotcha-card pink">
+      <span class="gotcha-num">5</span>
+      <h3>Self-heating an RTD</h3>
+      <p>You're measuring still air with a 4-wire PT100, passing 5 mA excitation. The RTD dissipates ~2.5 mW into its own thermal mass, and in still air it can't shed that heat. You're reading the RTD's temperature, which is now hotter than the air it was supposed to measure.</p>
+      <div class="fix">
+        <strong>Fix</strong>
+        Lower the excitation current (1 mA or less). Use a probe with good thermal coupling to the environment. Check the spec sheet's self-heating coefficient.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============== UNCERTAINTY ============== -->
+<section class="section">
+  <p class="section-eyebrow">Chapter 5 — error bars, honestly</p>
+  <h2>The uncertainty two-step</h2>
+  <p class="lede">Every measurement is an estimate. Quantifying how much of an estimate is the whole job of a test report. There are two kinds of uncertainty, and you need both.</p>
+
+  <div class="two-step">
+
+    <div class="step-card mint">
+      <svg viewBox="0 0 180 110" xmlns="http://www.w3.org/2000/svg">
+        <!-- Histogram of repeated measurements -->
+        <line x1="14" y1="92" x2="170" y2="92" stroke="#2D2A26" stroke-width="2"/>
+        <line x1="14" y1="92" x2="14" y2="12" stroke="#2D2A26" stroke-width="2"/>
+        <rect x="32" y="76" width="14" height="16" fill="#4FAD78"/>
+        <rect x="50" y="56" width="14" height="36" fill="#4FAD78"/>
+        <rect x="68" y="32" width="14" height="60" fill="#4FAD78"/>
+        <rect x="86" y="22" width="14" height="70" fill="#4FAD78"/>
+        <rect x="104" y="38" width="14" height="54" fill="#4FAD78"/>
+        <rect x="122" y="62" width="14" height="30" fill="#4FAD78"/>
+        <rect x="140" y="80" width="14" height="12" fill="#4FAD78"/>
+        <!-- bell curve overlay -->
+        <path d="M 24 92 Q 70 30 92 22 Q 120 30 162 92" stroke="#2D2A26" stroke-width="2" fill="none" stroke-dasharray="3 3"/>
+      </svg>
+      <p class="step-label">Type A</p>
+      <h3>From the data itself</h3>
+      <p>Measure the same thing N times. The scatter gives you the random uncertainty. Standard deviation of N samples / √N = uncertainty of the mean.</p>
+      <p style="margin-top:14px;font-family:var(--mono);font-size:13px;background:var(--mint-l);padding:10px 14px;border-radius:8px;">σ_mean = σ_sample / √N</p>
+    </div>
+
+    <div class="step-card purple">
+      <svg viewBox="0 0 180 110" xmlns="http://www.w3.org/2000/svg">
+        <!-- A spec sheet style illustration -->
+        <rect x="40" y="14" width="100" height="84" rx="6" fill="white" stroke="#2D2A26" stroke-width="2"/>
+        <line x1="52" y1="28" x2="128" y2="28" stroke="#8E5BC9" stroke-width="2"/>
+        <line x1="52" y1="40" x2="118" y2="40" stroke="#2D2A26" stroke-width="1" opacity="0.5"/>
+        <line x1="52" y1="52" x2="124" y2="52" stroke="#2D2A26" stroke-width="1" opacity="0.5"/>
+        <line x1="52" y1="64" x2="115" y2="64" stroke="#2D2A26" stroke-width="1" opacity="0.5"/>
+        <rect x="52" y="74" width="60" height="14" rx="3" fill="#EADCF8" stroke="#8E5BC9" stroke-width="1.5"/>
+        <text x="82" y="84" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#8E5BC9" font-weight="bold">±0.5°C</text>
+      </svg>
+      <p class="step-label">Type B</p>
+      <h3>From anywhere else</h3>
+      <p>Instrument data sheets, calibration certificates, manufacturer specs, prior experience. Whatever knowledge you have <em>before</em> taking the measurement. Treated as if it were a standard deviation.</p>
+      <p style="margin-top:14px;font-family:var(--mono);font-size:13px;background:var(--purple-l);padding:10px 14px;border-radius:8px;">u_B ≈ (rated tolerance) / √3</p>
+    </div>
+
+  </div>
+
+  <div class="expanded-uncertainty">
+    <span class="eq">U = k · u_combined</span>
+    <div>
+      Combine A &amp; B with root-sum-of-squares, then multiply by a coverage factor <strong>k = 2</strong> for the standard 95% confidence. That's what "<em>5 °C ± 0.4 °C (k=2)</em>" means at the end of your test report.
+    </div>
+  </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer>
+  <div class="stamp">field guide v1</div>
+  <p>This is the picture book. The dense reference with full uncertainty math, calibration baths, ITS-90 fixed points, and worked examples lives in the test-engineer prep doc.</p>
+  <p class="ref-link">→ aditi_kalle_test_engineer_prep.md</p>
+</footer>
+
+</div>
+</body>
+</html>

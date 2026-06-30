@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rocket 101 — A. Kalle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #F5F1E6;
+  --paper:     #FFFFFF;
+  --ink:       #1B2236;
+  --ink-soft:  #5A6276;
+  --coral:     #F86A4C;
+  --coral-l:   #FFE0D6;
+  --teal:      #1E9999;
+  --teal-l:    #CFEDED;
+  --mustard:   #E89A1F;
+  --mustard-l: #FBE7C4;
+  --blue:      #4862D3;
+  --blue-l:    #DCE2FA;
+  --pink:      #E0578E;
+  --pink-l:    #FCDDE8;
+  --mint:      #4FAD78;
+  --mint-l:    #D6EFE0;
+  --purple:    #7B4FCB;
+  --purple-l:  #E4D6F7;
+  --night:     #1B2236;
+  --night-l:   #2A3450;
+  --display:   'Fredoka', system-ui, sans-serif;
+  --body:      'Nunito', system-ui, sans-serif;
+  --mono:      'JetBrains Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1180px; margin: 0 auto; padding: 56px 32px 120px; }
+
+/* ---------- COVER ---------- */
+.cover {
+  background: var(--night);
+  color: white;
+  border-radius: 28px;
+  padding: 64px 40px 0;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  margin-bottom: 100px;
+}
+
+/* Star background */
+.cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%, white, transparent),
+    radial-gradient(1.5px 1.5px at 28% 42%, white, transparent),
+    radial-gradient(2px 2px at 78% 12%, white, transparent),
+    radial-gradient(1.5px 1.5px at 88% 38%, white, transparent),
+    radial-gradient(1px 1px at 45% 8%, white, transparent),
+    radial-gradient(2px 2px at 62% 28%, white, transparent),
+    radial-gradient(1px 1px at 8% 62%, white, transparent),
+    radial-gradient(1.5px 1.5px at 92% 68%, white, transparent),
+    radial-gradient(1px 1px at 20% 78%, white, transparent),
+    radial-gradient(2px 2px at 70% 88%, white, transparent),
+    radial-gradient(1px 1px at 36% 92%, white, transparent),
+    radial-gradient(1.5px 1.5px at 52% 60%, white, transparent);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.cover .content { position: relative; z-index: 1; }
+
+.cover .eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 12px;
+}
+
+.cover h1 {
+  font-family: var(--display);
+  font-size: clamp(56px, 10vw, 124px);
+  line-height: 0.92;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-bottom: 8px;
+}
+
+.cover h1 .glow { color: var(--mustard); }
+
+.cover .dek {
+  font-size: 20px;
+  color: rgba(255,255,255,0.82);
+  max-width: 620px;
+  margin: 18px auto 0;
+  font-weight: 500;
+}
+
+.cover-svg {
+  width: min(380px, 90%);
+  margin: 32px auto -2px;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- SECTION ---------- */
+.section { margin: 96px 0; }
+
+.section-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 14px;
+}
+.section-eyebrow::after {
+  content: ''; flex: 1; height: 2px;
+  background: currentColor; opacity: 0.18; border-radius: 2px;
+}
+
+.section h2 {
+  font-family: var(--display);
+  font-size: clamp(34px, 4.5vw, 52px);
+  line-height: 1.04;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 14px;
+}
+
+.section .lede {
+  font-size: 19px;
+  color: var(--ink-soft);
+  max-width: 720px;
+  margin-bottom: 36px;
+  font-weight: 500;
+}
+
+/* ---------- BIG IDEA (Newton + equation) ---------- */
+.big-idea {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 32px;
+  align-items: stretch;
+}
+@media (max-width: 820px) { .big-idea { grid-template-columns: 1fr; } }
+
+.idea-card {
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 22px;
+  padding: 28px 30px 30px;
+  box-shadow: 6px 6px 0 rgba(27,34,54,0.14);
+  display: flex; flex-direction: column;
+}
+
+.idea-card svg { width: 100%; max-width: 360px; margin: 0 auto 18px; display: block; }
+
+.idea-card h3 {
+  font-family: var(--display);
+  font-size: 26px; font-weight: 600;
+  margin-bottom: 10px; letter-spacing: -0.01em;
+}
+
+.idea-card p { font-size: 16px; line-height: 1.55; }
+.idea-card p + p { margin-top: 12px; }
+
+.idea-card .formula {
+  margin-top: 16px;
+  background: var(--ink); color: white;
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-family: var(--mono);
+  font-size: 16px;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+.idea-card .formula .var { color: var(--mustard); font-weight: 700; }
+
+/* ---------- ANATOMY ---------- */
+.anatomy-wrap {
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 22px;
+  padding: 36px 30px;
+  box-shadow: 6px 6px 0 rgba(27,34,54,0.14);
+}
+
+.anatomy-svg { width: 100%; max-width: 920px; margin: 0 auto; display: block; }
+
+/* ---------- ENGINE ZOO ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 26px;
+}
+
+.card {
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 6px 6px 0 var(--card-shadow, rgba(27,34,54,0.14));
+  display: flex; flex-direction: column;
+}
+.card.coral   { --card-shadow: rgba(248,106,76,0.35);  --card-accent: var(--coral);   --card-tint: var(--coral-l); }
+.card.teal    { --card-shadow: rgba(30,153,153,0.35);  --card-accent: var(--teal);    --card-tint: var(--teal-l); }
+.card.mustard { --card-shadow: rgba(232,154,31,0.35);  --card-accent: var(--mustard); --card-tint: var(--mustard-l); }
+.card.blue    { --card-shadow: rgba(72,98,211,0.35);   --card-accent: var(--blue);    --card-tint: var(--blue-l); }
+.card.purple  { --card-shadow: rgba(123,79,203,0.35);  --card-accent: var(--purple);  --card-tint: var(--purple-l); }
+.card.pink    { --card-shadow: rgba(224,87,142,0.35);  --card-accent: var(--pink);    --card-tint: var(--pink-l); }
+.card.mint    { --card-shadow: rgba(79,173,120,0.35);  --card-accent: var(--mint);    --card-tint: var(--mint-l); }
+
+.card-banner {
+  background: var(--card-accent);
+  color: white;
+  padding: 14px 20px 16px;
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 12px;
+}
+.card-name {
+  font-family: var(--display);
+  font-size: 22px; font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.1;
+}
+.card-tag {
+  font-family: var(--mono);
+  font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  opacity: 0.92; padding: 4px 8px;
+  background: rgba(255,255,255,0.22); border-radius: 8px;
+}
+
+.card-illus {
+  background: var(--card-tint);
+  padding: 22px; min-height: 150px;
+  display: flex; align-items: center; justify-content: center;
+  border-bottom: 2.5px solid var(--ink);
+}
+.card-illus svg { width: 100%; max-width: 220px; max-height: 130px; display: block; }
+
+.card-body { padding: 18px 22px 22px; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+
+.stats {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 6px 14px;
+  font-family: var(--mono); font-size: 11px;
+  padding-bottom: 12px;
+  border-bottom: 1.5px dashed rgba(27,34,54,0.18);
+}
+.stat-row { display: flex; justify-content: space-between; gap: 10px; }
+.stat-label { color: var(--ink-soft); letter-spacing: 0.04em; }
+.stat-val { color: var(--ink); font-weight: 500; text-align: right; }
+
+.line { font-size: 15.5px; line-height: 1.5; }
+.line strong { font-weight: 700; color: var(--card-accent); }
+
+.eg {
+  font-family: var(--mono);
+  font-size: 11px; color: var(--ink-soft);
+  letter-spacing: 0.05em; text-transform: uppercase;
+  margin-top: auto; padding-top: 6px;
+}
+
+/* ---------- PROPELLANT TABLE ---------- */
+.prop-table {
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 6px 6px 0 rgba(27,34,54,0.14);
+}
+.prop-row {
+  display: grid;
+  grid-template-columns: 1.4fr 0.7fr 0.7fr 1.5fr;
+  gap: 0;
+  border-bottom: 2px solid var(--ink);
+  align-items: stretch;
+}
+.prop-row:last-child { border-bottom: none; }
+.prop-row.header { background: var(--ink); color: white; font-family: var(--display); font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; font-weight: 500; }
+.prop-cell { padding: 16px 20px; display: flex; flex-direction: column; justify-content: center; border-right: 1.5px solid rgba(27,34,54,0.12); }
+.prop-cell:last-child { border-right: none; }
+.prop-name { font-family: var(--display); font-size: 19px; font-weight: 600; color: var(--ink); }
+.prop-name .sub { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); font-weight: 400; display: block; margin-top: 2px; letter-spacing: 0.04em; }
+.prop-isp, .prop-rho { font-family: var(--mono); font-size: 14px; color: var(--ink); font-weight: 500; }
+.prop-isp .label, .prop-rho .label { font-size: 10px; color: var(--ink-soft); display: block; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 2px; }
+.prop-notes { font-size: 14px; line-height: 1.45; color: var(--ink); }
+.prop-row.lox-rp1   { background: linear-gradient(to right, var(--coral-l) 0%, transparent 60%); }
+.prop-row.lox-lh2   { background: linear-gradient(to right, var(--blue-l) 0%, transparent 60%); }
+.prop-row.lox-ch4   { background: linear-gradient(to right, var(--mint-l) 0%, transparent 60%); }
+.prop-row.solid     { background: linear-gradient(to right, var(--mustard-l) 0%, transparent 60%); }
+.prop-row.hyper     { background: linear-gradient(to right, var(--pink-l) 0%, transparent 60%); }
+
+@media (max-width: 820px) {
+  .prop-row { grid-template-columns: 1fr; }
+  .prop-cell { border-right: none; border-bottom: 1px solid rgba(27,34,54,0.1); }
+  .prop-row.header { display: none; }
+}
+
+/* ---------- THERMAL CHAPTERS ---------- */
+.thermal-wrap {
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 22px;
+  padding: 32px 30px 30px;
+  box-shadow: 6px 6px 0 rgba(27,34,54,0.14);
+}
+.thermal-wrap > svg { width: 100%; max-width: 720px; height: auto; margin: 0 auto 24px; display: block; }
+.thermal-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px; margin-top: 8px;
+}
+.thermal-mini {
+  padding: 18px 20px 20px;
+  background: var(--card-tint, var(--coral-l));
+  border-radius: 14px;
+  border: 2px solid var(--ink);
+}
+.thermal-mini.coral   { --card-tint: var(--coral-l); --card-accent: var(--coral); }
+.thermal-mini.mustard { --card-tint: var(--mustard-l); --card-accent: var(--mustard); }
+.thermal-mini.teal    { --card-tint: var(--teal-l); --card-accent: var(--teal); }
+.thermal-mini h4 {
+  font-family: var(--display);
+  font-size: 20px; font-weight: 600;
+  color: var(--card-accent); margin-bottom: 8px;
+}
+.thermal-mini p { font-size: 14.5px; line-height: 1.5; }
+.thermal-mini .eg-line { display: block; margin-top: 8px; font-family: var(--mono); font-size: 11px; color: var(--ink-soft); letter-spacing: 0.04em; }
+
+/* ---------- HALL OF FAME ---------- */
+.rockets-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
+.rocket-card {
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
+  padding: 22px;
+  text-align: center;
+  box-shadow: 5px 5px 0 var(--card-shadow, rgba(27,34,54,0.12));
+}
+.rocket-card svg { width: 100%; max-width: 100px; height: 130px; margin: 0 auto 14px; display: block; }
+.rocket-card .r-name { font-family: var(--display); font-size: 19px; font-weight: 600; margin-bottom: 4px; }
+.rocket-card .r-org  { font-family: var(--mono); font-size: 10px; color: var(--ink-soft); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px; }
+.rocket-card .r-fact {
+  font-size: 13.5px; line-height: 1.4;
+  background: var(--card-tint, var(--coral-l));
+  padding: 10px 12px; border-radius: 10px;
+  border: 1.5px solid var(--ink);
+  font-weight: 500;
+}
+.rocket-card.coral   { --card-shadow: rgba(248,106,76,0.3); --card-tint: var(--coral-l); }
+.rocket-card.blue    { --card-shadow: rgba(72,98,211,0.3);  --card-tint: var(--blue-l); }
+.rocket-card.mustard { --card-shadow: rgba(232,154,31,0.3); --card-tint: var(--mustard-l); }
+.rocket-card.teal    { --card-shadow: rgba(30,153,153,0.3); --card-tint: var(--teal-l); }
+.rocket-card.purple  { --card-shadow: rgba(123,79,203,0.3); --card-tint: var(--purple-l); }
+.rocket-card.pink    { --card-shadow: rgba(224,87,142,0.3); --card-tint: var(--pink-l); }
+
+/* ---------- FOOTER ---------- */
+footer {
+  margin-top: 100px;
+  padding: 40px 36px;
+  background: var(--night);
+  color: white;
+  border-radius: 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+footer::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 15% 30%, white, transparent),
+    radial-gradient(1.5px 1.5px at 45% 60%, white, transparent),
+    radial-gradient(2px 2px at 75% 25%, white, transparent),
+    radial-gradient(1px 1px at 88% 75%, white, transparent),
+    radial-gradient(2px 2px at 30% 80%, white, transparent);
+  opacity: 0.4; pointer-events: none;
+}
+footer .stamp { font-family: var(--display); font-size: 28px; color: var(--mustard); margin-bottom: 8px; position: relative; }
+footer p { max-width: 540px; margin: 0 auto; opacity: 0.82; font-size: 15.5px; position: relative; }
+
+/* SVG defaults */
+.s-ink     { stroke: var(--ink); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-ink-fat { stroke: var(--ink); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-soft    { stroke: var(--ink); stroke-width: 1.4; fill: none; opacity: 0.55; stroke-linecap: round; }
+.f-ink     { fill: var(--ink); stroke: none; }
+.f-white   { fill: white; stroke: var(--ink); stroke-width: 2; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ============== COVER ============== -->
+<header class="cover">
+  <div class="content">
+    <p class="eyebrow">an illustrated introduction · A. Kalle</p>
+    <h1>Rocket <span class="glow">101</span></h1>
+    <p class="dek">A picture book for grown-up engineers. Newton, fuel, fire, fluid mechanics, and the only equation that really matters.</p>
+  </div>
+  <svg class="cover-svg" viewBox="0 0 300 380" xmlns="http://www.w3.org/2000/svg">
+    <!-- Rocket body -->
+    <path d="M 150 30 L 180 90 L 180 250 L 200 290 L 100 290 L 120 250 L 120 90 Z" fill="white" stroke="#1B2236" stroke-width="3"/>
+    <!-- Nose cone -->
+    <path d="M 150 30 L 180 90 L 120 90 Z" fill="#E0578E" stroke="#1B2236" stroke-width="3"/>
+    <!-- Window -->
+    <circle cx="150" cy="130" r="14" fill="#4862D3" stroke="#1B2236" stroke-width="2.5"/>
+    <circle cx="146" cy="126" r="4" fill="white" opacity="0.7"/>
+    <!-- Stripes -->
+    <line x1="120" y1="170" x2="180" y2="170" stroke="#1B2236" stroke-width="2.5"/>
+    <line x1="120" y1="180" x2="180" y2="180" stroke="#1B2236" stroke-width="2.5"/>
+    <!-- USA-style flag patch -->
+    <rect x="135" y="195" width="30" height="20" fill="#4FAD78" stroke="#1B2236" stroke-width="2"/>
+    <!-- Fins -->
+    <path d="M 120 250 L 80 290 L 100 290 Z" fill="#F86A4C" stroke="#1B2236" stroke-width="3"/>
+    <path d="M 180 250 L 220 290 L 200 290 Z" fill="#F86A4C" stroke="#1B2236" stroke-width="3"/>
+    <!-- Engine nozzle -->
+    <path d="M 130 290 L 120 320 L 180 320 L 170 290 Z" fill="#1B2236" stroke="#1B2236" stroke-width="2"/>
+    <!-- Flame outer -->
+    <path d="M 120 322 Q 110 345 130 350 Q 140 348 145 360 Q 150 350 155 360 Q 160 348 170 350 Q 190 345 180 322 Z" fill="#E89A1F" stroke="#1B2236" stroke-width="2.5"/>
+    <!-- Flame inner -->
+    <path d="M 132 322 Q 128 340 138 345 Q 145 343 148 355 Q 152 343 162 345 Q 172 340 168 322 Z" fill="#F86A4C" stroke="none"/>
+    <!-- Flame core -->
+    <path d="M 142 322 Q 142 338 148 345 Q 150 340 152 345 Q 158 338 158 322 Z" fill="white" opacity="0.85"/>
+    <!-- Smoke puffs -->
+    <circle cx="80" cy="335" r="9" fill="white" stroke="#1B2236" stroke-width="2"/>
+    <circle cx="220" cy="335" r="9" fill="white" stroke="#1B2236" stroke-width="2"/>
+    <circle cx="60" cy="345" r="6" fill="white" stroke="#1B2236" stroke-width="2"/>
+    <circle cx="240" cy="345" r="6" fill="white" stroke="#1B2236" stroke-width="2"/>
+  </svg>
+</header>
+
+<!-- ============== CHAPTER 1 — The Big Idea ============== -->
+<section class="section">
+  <p class="section-eyebrow">Chapter 1 — the big idea</p>
+  <h2>Throw stuff backwards. Go forwards.</h2>
+  <p class="lede">Every rocket — from a firework to Starship — works on one principle Newton wrote down 350 years ago. The hard part is the engineering, not the physics.</p>
+
+  <div class="big-idea">
+    <div class="idea-card">
+      <svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- Rocket body simplified -->
+        <rect x="140" y="80" width="80" height="40" rx="6" fill="white" stroke="#1B2236" stroke-width="2.5"/>
+        <path d="M 220 80 L 250 100 L 220 120 Z" fill="#E0578E" stroke="#1B2236" stroke-width="2.5"/>
+        <!-- Exhaust particles (going LEFT) -->
+        <circle cx="120" cy="92" r="8" fill="#F86A4C" stroke="#1B2236" stroke-width="2"/>
+        <circle cx="95"  cy="100" r="6" fill="#F86A4C" stroke="#1B2236" stroke-width="2"/>
+        <circle cx="105" cy="110" r="5" fill="#E89A1F" stroke="#1B2236" stroke-width="2"/>
+        <circle cx="75"  cy="98"  r="5" fill="#E89A1F" stroke="#1B2236" stroke-width="2"/>
+        <circle cx="58"  cy="108" r="4" fill="#F86A4C" stroke="#1B2236" stroke-width="2"/>
+        <!-- Big arrow showing rocket moving RIGHT -->
+        <line x1="250" y1="155" x2="320" y2="155" stroke="#4FAD78" stroke-width="4" stroke-linecap="round"/>
+        <polygon points="312,148 322,155 312,162" fill="#4FAD78"/>
+        <text x="285" y="180" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="14" fill="#4FAD78">rocket →</text>
+        <!-- Arrow showing exhaust going LEFT -->
+        <line x1="55" y1="155" x2="10" y2="155" stroke="#F86A4C" stroke-width="4" stroke-linecap="round"/>
+        <polygon points="18,148 8,155 18,162" fill="#F86A4C"/>
+        <text x="30" y="180" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="14" fill="#F86A4C">← exhaust</text>
+      </svg>
+      <h3>Newton's third law, doing real work</h3>
+      <p>Push something one way; you get pushed the other way. A rocket throws hot gas out the back, the gas's momentum has to go somewhere, and the equal-and-opposite reaction shoves the rocket forward.</p>
+      <p>This is why rockets work in vacuum. They don't push against the air — they push against the gas they're <em>making</em>. No atmosphere required. (In fact, the atmosphere mostly gets in the way.)</p>
+    </div>
+
+    <div class="idea-card">
+      <svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- Y axis (delta-v) -->
+        <line x1="40" y1="180" x2="40" y2="20" stroke="#1B2236" stroke-width="2"/>
+        <!-- X axis (mass ratio) -->
+        <line x1="40" y1="180" x2="340" y2="180" stroke="#1B2236" stroke-width="2"/>
+        <!-- Log curve: high at start, flattens -->
+        <path d="M 50 180 Q 80 90 120 70 Q 180 55 240 47 Q 300 43 335 40" stroke="#7B4FCB" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <!-- Tick line showing diminishing returns -->
+        <line x1="120" y1="180" x2="120" y2="70" stroke="#1B2236" stroke-width="1" stroke-dasharray="3 3" opacity="0.5"/>
+        <line x1="240" y1="180" x2="240" y2="47" stroke="#1B2236" stroke-width="1" stroke-dasharray="3 3" opacity="0.5"/>
+        <text x="120" y="195" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#1B2236">3:1</text>
+        <text x="240" y="195" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#1B2236">10:1</text>
+        <text x="20" y="170" font-family="JetBrains Mono" font-size="9" fill="#1B2236">Δv</text>
+        <text x="180" y="210" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#1B2236">mass ratio (full / empty)</text>
+      </svg>
+      <h3>The tyranny of the rocket equation</h3>
+      <p>If you want to go twice as fast, you don't need twice the fuel — you need <em>exponentially</em> more. To get more Δv, every kilogram of payload has to be propped up by an ever-larger pyramid of fuel under it.</p>
+      <div class="formula">
+        <span class="var">Δv</span> = <span class="var">Iₛₚ</span> · g₀ · ln(m₀ / m_f)
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== CHAPTER 2 — Anatomy ============== -->
+<section class="section">
+  <p class="section-eyebrow">Chapter 2 — the parts</p>
+  <h2>Anatomy of a rocket</h2>
+  <p class="lede">A rocket is mostly fuel — usually <strong>85–95% of the wet mass</strong>. Everything else is structure, plumbing, brains, and the small fraction at the top you actually wanted to take to space.</p>
+
+  <div class="anatomy-wrap">
+    <svg class="anatomy-svg" viewBox="0 0 900 380" xmlns="http://www.w3.org/2000/svg">
+      <!-- Main rocket body -->
+      <!-- Payload fairing (nose) -->
+      <path d="M 450 40 L 480 110 L 420 110 Z" fill="#E0578E" stroke="#1B2236" stroke-width="3"/>
+      <text x="450" y="80" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="11" fill="white">payload</text>
+
+      <!-- Upper stage -->
+      <rect x="420" y="110" width="60" height="80" fill="white" stroke="#1B2236" stroke-width="3"/>
+      <text x="450" y="156" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#1B2236">upper</text>
+      <text x="450" y="170" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#1B2236">stage</text>
+
+      <!-- Interstage -->
+      <rect x="420" y="190" width="60" height="14" fill="#1B2236" stroke="#1B2236" stroke-width="2"/>
+
+      <!-- First stage tanks -->
+      <rect x="420" y="204" width="60" height="60" fill="#4862D3" stroke="#1B2236" stroke-width="3"/>
+      <text x="450" y="240" text-anchor="middle" font-family="Fredoka" font-size="11" fill="white" font-weight="600">LOX</text>
+      <rect x="420" y="264" width="60" height="60" fill="#E89A1F" stroke="#1B2236" stroke-width="3"/>
+      <text x="450" y="300" text-anchor="middle" font-family="Fredoka" font-size="11" fill="white" font-weight="600">fuel</text>
+
+      <!-- Engine section -->
+      <path d="M 420 324 L 410 350 L 490 350 L 480 324 Z" fill="#1B2236" stroke="#1B2236" stroke-width="2"/>
+      <!-- Nozzle bells -->
+      <path d="M 425 350 L 420 370 L 440 370 L 435 350 Z" fill="#1B2236"/>
+      <path d="M 446 350 L 441 370 L 459 370 L 454 350 Z" fill="#1B2236"/>
+      <path d="M 465 350 L 460 370 L 480 370 L 475 350 Z" fill="#1B2236"/>
+
+      <!-- Fins -->
+      <path d="M 420 280 L 390 324 L 420 324 Z" fill="#F86A4C" stroke="#1B2236" stroke-width="3"/>
+      <path d="M 480 280 L 510 324 L 480 324 Z" fill="#F86A4C" stroke="#1B2236" stroke-width="3"/>
+
+      <!-- ANNOTATIONS — left side -->
+      <g font-family="Fredoka" font-size="14" font-weight="600">
+        <!-- Payload fairing -->
+        <line x1="380" y1="75" x2="420" y2="75" stroke="#E0578E" stroke-width="2"/>
+        <circle cx="378" cy="75" r="4" fill="#E0578E" stroke="#1B2236" stroke-width="1.5"/>
+        <text x="370" y="78" text-anchor="end" fill="#1B2236">Payload fairing</text>
+        <text x="370" y="96" text-anchor="end" font-size="11" font-weight="400" fill="#5A6276">the satellite / capsule hides here</text>
+
+        <!-- Upper stage -->
+        <line x1="380" y1="155" x2="420" y2="155" stroke="#1B2236" stroke-width="2"/>
+        <circle cx="378" cy="155" r="4" fill="white" stroke="#1B2236" stroke-width="1.5"/>
+        <text x="370" y="158" text-anchor="end" fill="#1B2236">Upper stage</text>
+        <text x="370" y="176" text-anchor="end" font-size="11" font-weight="400" fill="#5A6276">one engine, tuned for vacuum</text>
+
+        <!-- LOX tank -->
+        <line x1="380" y1="232" x2="420" y2="232" stroke="#4862D3" stroke-width="2"/>
+        <circle cx="378" cy="232" r="4" fill="#4862D3" stroke="#1B2236" stroke-width="1.5"/>
+        <text x="370" y="235" text-anchor="end" fill="#1B2236">Oxidiser tank</text>
+        <text x="370" y="253" text-anchor="end" font-size="11" font-weight="400" fill="#5A6276">liquid oxygen, −183 °C</text>
+      </g>
+
+      <!-- ANNOTATIONS — right side -->
+      <g font-family="Fredoka" font-size="14" font-weight="600">
+        <!-- Interstage -->
+        <line x1="480" y1="197" x2="520" y2="197" stroke="#1B2236" stroke-width="2"/>
+        <circle cx="522" cy="197" r="4" fill="#1B2236" stroke="#1B2236" stroke-width="1.5"/>
+        <text x="530" y="200" fill="#1B2236">Interstage</text>
+        <text x="530" y="218" font-size="11" font-weight="400" fill="#5A6276">separates when stage 1 burns out</text>
+
+        <!-- Fuel tank -->
+        <line x1="480" y1="294" x2="520" y2="294" stroke="#E89A1F" stroke-width="2"/>
+        <circle cx="522" cy="294" r="4" fill="#E89A1F" stroke="#1B2236" stroke-width="1.5"/>
+        <text x="530" y="297" fill="#1B2236">Fuel tank</text>
+        <text x="530" y="315" font-size="11" font-weight="400" fill="#5A6276">kerosene, methane, or LH₂</text>
+
+        <!-- Engines -->
+        <line x1="490" y1="350" x2="540" y2="350" stroke="#1B2236" stroke-width="2"/>
+        <circle cx="542" cy="350" r="4" fill="#1B2236" stroke="#1B2236" stroke-width="1.5"/>
+        <text x="550" y="353" fill="#1B2236">First-stage engines</text>
+        <text x="550" y="371" font-size="11" font-weight="400" fill="#5A6276">multiple, optimised for sea level</text>
+
+        <!-- Fins -->
+        <line x1="505" y1="305" x2="540" y2="305" stroke="#F86A4C" stroke-width="2"/>
+        <circle cx="542" cy="305" r="4" fill="#F86A4C" stroke="#1B2236" stroke-width="1.5"/>
+        <text x="550" y="308" fill="#1B2236">Grid fins (some)</text>
+        <text x="550" y="326" font-size="11" font-weight="400" fill="#5A6276">for re-entry steering</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- ============== CHAPTER 3 — Engine Zoo ============== -->
+<section class="section">
+  <p class="section-eyebrow">Chapter 3 — under the hood</p>
+  <h2>The engine zoo</h2>
+  <p class="lede">A "rocket engine" is really a way to pump propellant into a combustion chamber at insane pressure. The five families below differ in <strong>how they drive that pump</strong>. The choice cascades through the whole vehicle.</p>
+
+  <div class="card-grid">
+
+    <!-- Pressure-fed -->
+    <article class="card coral">
+      <div class="card-banner">
+        <span class="card-name">Pressure-fed</span>
+        <span class="card-tag">simplest</span>
+      </div>
+      <div class="card-illus">
+        <svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+          <!-- He tank -->
+          <circle cx="50" cy="40" r="20" fill="#FFE0D6" stroke="#1B2236" stroke-width="2.5"/>
+          <text x="50" y="44" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#1B2236" font-weight="bold">He</text>
+          <!-- Two tank lines down -->
+          <line x1="40" y1="60" x2="40" y2="80" stroke="#1B2236" stroke-width="2"/>
+          <line x1="60" y1="60" x2="60" y2="80" stroke="#1B2236" stroke-width="2"/>
+          <!-- Propellant tanks -->
+          <rect x="30" y="80" width="22" height="30" fill="#4862D3" stroke="#1B2236" stroke-width="2"/>
+          <rect x="62" y="80" width="22" height="30" fill="#E89A1F" stroke="#1B2236" stroke-width="2"/>
+          <!-- To chamber -->
+          <line x1="41" y1="110" x2="120" y2="115" stroke="#1B2236" stroke-width="2"/>
+          <line x1="73" y1="110" x2="120" y2="115" stroke="#1B2236" stroke-width="2"/>
+          <!-- Chamber + nozzle -->
+          <path d="M 120 100 L 140 100 L 155 90 L 180 100 L 180 130 L 155 120 L 140 130 L 120 130 Z" fill="#F86A4C" stroke="#1B2236" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="stats">
+          <div class="stat-row"><span class="stat-label">Iₛₚ</span><span class="stat-val">~280–310 s</span></div>
+          <div class="stat-row"><span class="stat-label">Pressure</span><span class="stat-val">low (~10 bar)</span></div>
+          <div class="stat-row"><span class="stat-label">Complexity</span><span class="stat-val">low</span></div>
+          <div class="stat-row"><span class="stat-label">Reliability</span><span class="stat-val">★★★★★</span></div>
+        </div>
+        <p class="line">No pumps. <strong>High-pressure helium</strong> just shoves the propellant into the chamber. Heavy tanks are the cost — you can't run at high chamber pressure without absurdly thick walls.</p>
+        <p class="eg">Used in: Apollo LM, OMS, in-space stages</p>
+      </div>
+    </article>
+
+    <!-- Gas Generator -->
+    <article class="card mustard">
+      <div class="card-banner">
+        <span class="card-name">Gas generator</span>
+        <span class="card-tag">open cycle</span>
+      </div>
+      <div class="card-illus">
+        <svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+          <!-- Tanks -->
+          <rect x="15" y="20" width="22" height="50" fill="#4862D3" stroke="#1B2236" stroke-width="2"/>
+          <rect x="40" y="20" width="22" height="50" fill="#E89A1F" stroke="#1B2236" stroke-width="2"/>
+          <!-- Turbopump -->
+          <circle cx="100" cy="55" r="15" fill="#FBE7C4" stroke="#1B2236" stroke-width="2.5"/>
+          <text x="100" y="59" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#1B2236" font-weight="bold">TP</text>
+          <!-- Gas generator -->
+          <rect x="85" y="22" width="30" height="18" rx="3" fill="#F86A4C" stroke="#1B2236" stroke-width="2"/>
+          <text x="100" y="34" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="white" font-weight="bold">GG</text>
+          <!-- Connections from tanks to GG -->
+          <line x1="26" y1="70" x2="92" y2="40" stroke="#1B2236" stroke-width="1.5"/>
+          <line x1="51" y1="70" x2="108" y2="40" stroke="#1B2236" stroke-width="1.5"/>
+          <!-- GG to TP -->
+          <line x1="100" y1="40" x2="100" y2="40" stroke="#1B2236" stroke-width="1.5"/>
+          <!-- Dump overboard -->
+          <line x1="115" y1="31" x2="155" y2="20" stroke="#1B2236" stroke-width="2" stroke-dasharray="4 3"/>
+          <polygon points="148,17 158,18 152,25" fill="#1B2236"/>
+          <text x="195" y="20" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#1B2236">dumped</text>
+          <!-- Main flow to chamber -->
+          <line x1="100" y1="70" x2="125" y2="100" stroke="#1B2236" stroke-width="2"/>
+          <!-- Chamber + nozzle -->
+          <path d="M 130 90 L 150 90 L 165 80 L 195 90 L 195 122 L 165 112 L 150 122 L 130 122 Z" fill="#E89A1F" stroke="#1B2236" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="stats">
+          <div class="stat-row"><span class="stat-label">Iₛₚ</span><span class="stat-val">~310–340 s</span></div>
+          <div class="stat-row"><span class="stat-label">Pressure</span><span class="stat-val">moderate (~100 bar)</span></div>
+          <div class="stat-row"><span class="stat-label">Complexity</span><span class="stat-val">medium</span></div>
+          <div class="stat-row"><span class="stat-label">Reliability</span><span class="stat-val">★★★★</span></div>
+        </div>
+        <p class="line">A small <strong>"gas generator" burns a little propellant</strong> to spin a turbine that drives the main pumps. The turbine exhaust is then dumped overboard — wasted energy, but mechanically simple.</p>
+        <p class="eg">Used in: Saturn V F-1, Merlin (Falcon 9)</p>
+      </div>
+    </article>
+
+    <!-- Staged Combustion -->
+    <article class="card purple">
+      <div class="card-banner">
+        <span class="card-name">Staged combustion</span>
+        <span class="card-tag">closed cycle</span>
+      </div>
+      <div class="card-illus">
+        <svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+          <!-- Tanks -->
+          <rect x="15" y="20" width="22" height="50" fill="#4862D3" stroke="#1B2236" stroke-width="2"/>
+          <rect x="40" y="20" width="22" height="50" fill="#E89A1F" stroke="#1B2236" stroke-width="2"/>
+          <!-- Pre-burner -->
+          <rect x="80" y="22" width="32" height="20" rx="3" fill="#7B4FCB" stroke="#1B2236" stroke-width="2"/>
+          <text x="96" y="36" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="white" font-weight="bold">PB</text>
+          <!-- Turbopump -->
+          <circle cx="96" cy="58" r="13" fill="#E4D6F7" stroke="#1B2236" stroke-width="2"/>
+          <text x="96" y="62" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#1B2236" font-weight="bold">TP</text>
+          <!-- Tank to preburner -->
+          <line x1="26" y1="70" x2="88" y2="42" stroke="#1B2236" stroke-width="1.5"/>
+          <line x1="51" y1="70" x2="104" y2="42" stroke="#1B2236" stroke-width="1.5"/>
+          <!-- PB through TP -->
+          <line x1="96" y1="42" x2="96" y2="45" stroke="#1B2236" stroke-width="1.5"/>
+          <!-- TP to chamber (THE LOOP - exhaust is reused!) -->
+          <path d="M 96 71 Q 96 88 130 95" stroke="#7B4FCB" stroke-width="3" fill="none"/>
+          <polygon points="124,92 132,95 124,98" fill="#7B4FCB"/>
+          <!-- Chamber + nozzle -->
+          <path d="M 130 90 L 150 90 L 165 80 L 195 90 L 195 122 L 165 112 L 150 122 L 130 122 Z" fill="#7B4FCB" stroke="#1B2236" stroke-width="2.5"/>
+          <!-- Annotation -->
+          <text x="155" y="65" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="#7B4FCB" font-weight="bold">no waste!</text>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="stats">
+          <div class="stat-row"><span class="stat-label">Iₛₚ</span><span class="stat-val">~340–380 s</span></div>
+          <div class="stat-row"><span class="stat-label">Pressure</span><span class="stat-val">very high (250+ bar)</span></div>
+          <div class="stat-row"><span class="stat-label">Complexity</span><span class="stat-val">extreme</span></div>
+          <div class="stat-row"><span class="stat-label">Reliability</span><span class="stat-val">★★★ (hard)</span></div>
+        </div>
+        <p class="line">The pre-burner's exhaust goes <strong>through the turbine AND back into the main chamber</strong> — none wasted. Higher efficiency, much higher pressures, and components that live at the limits of metallurgy.</p>
+        <p class="eg">Used in: RD-180, RS-25 (Shuttle), Raptor (Starship — "full-flow")</p>
+      </div>
+    </article>
+
+    <!-- Expander Cycle -->
+    <article class="card teal">
+      <div class="card-banner">
+        <span class="card-name">Expander cycle</span>
+        <span class="card-tag">elegant</span>
+      </div>
+      <div class="card-illus">
+        <svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+          <!-- Tank (only fuel shown for clarity) -->
+          <rect x="15" y="30" width="22" height="40" fill="#4862D3" stroke="#1B2236" stroke-width="2"/>
+          <!-- Cooling tubes around nozzle -->
+          <path d="M 130 50 L 150 50 L 165 40 L 195 50 L 195 100 L 165 90 L 150 100 L 130 100 Z" fill="white" stroke="#1B2236" stroke-width="2.5"/>
+          <!-- Cooling channels (squiggly) -->
+          <path d="M 130 55 Q 135 60 145 58 Q 155 56 162 60 Q 170 50 178 55 Q 188 60 193 55" stroke="#1E9999" stroke-width="2.5" fill="none"/>
+          <path d="M 130 95 Q 135 90 145 92 Q 155 94 162 90 Q 170 100 178 95 Q 188 90 193 95" stroke="#1E9999" stroke-width="2.5" fill="none"/>
+          <!-- Heated fuel goes to turbopump -->
+          <path d="M 130 55 Q 100 50 90 55 Q 80 60 80 70" stroke="#1E9999" stroke-width="2.5" fill="none"/>
+          <polygon points="77,63 83,72 86,63" fill="#1E9999"/>
+          <!-- Turbopump -->
+          <circle cx="75" cy="75" r="12" fill="#CFEDED" stroke="#1B2236" stroke-width="2"/>
+          <text x="75" y="79" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#1B2236" font-weight="bold">TP</text>
+          <!-- Heat label -->
+          <text x="155" y="22" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#1E9999" font-weight="bold">heat → power</text>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="stats">
+          <div class="stat-row"><span class="stat-label">Iₛₚ</span><span class="stat-val">~440–460 s (LH₂)</span></div>
+          <div class="stat-row"><span class="stat-label">Pressure</span><span class="stat-val">moderate (~50 bar)</span></div>
+          <div class="stat-row"><span class="stat-label">Complexity</span><span class="stat-val">medium</span></div>
+          <div class="stat-row"><span class="stat-label">Reliability</span><span class="stat-val">★★★★★</span></div>
+        </div>
+        <p class="line">No pre-burner. Instead, fuel is <strong>heated by the engine's own regenerative cooling</strong>, expands, drives the turbine, then enters the chamber. The thermodynamics is beautiful — but limited to small engines (you run out of heat).</p>
+        <p class="eg">Used in: RL10 (Centaur), Vinci (Ariane 6)</p>
+      </div>
+    </article>
+
+    <!-- Electric Pump -->
+    <article class="card pink">
+      <div class="card-banner">
+        <span class="card-name">Electric pump</span>
+        <span class="card-tag">new kid</span>
+      </div>
+      <div class="card-illus">
+        <svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg">
+          <!-- Battery -->
+          <rect x="15" y="20" width="40" height="24" rx="3" fill="#1B2236" stroke="#1B2236" stroke-width="2"/>
+          <rect x="55" y="26" width="6" height="12" fill="#1B2236"/>
+          <text x="35" y="36" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="white" font-weight="bold">BATT</text>
+          <!-- Electric motor + pump -->
+          <circle cx="100" cy="55" r="16" fill="#FCDDE8" stroke="#1B2236" stroke-width="2.5"/>
+          <text x="100" y="50" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="#E0578E" font-weight="bold">⚡M</text>
+          <text x="100" y="62" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="#1B2236" font-weight="bold">+PUMP</text>
+          <!-- Wire from battery -->
+          <path d="M 55 38 Q 75 38 84 50" stroke="#E0578E" stroke-width="2.5" fill="none" stroke-dasharray="3 3"/>
+          <!-- Tanks at top -->
+          <rect x="120" y="20" width="20" height="20" fill="#4862D3" stroke="#1B2236" stroke-width="2"/>
+          <rect x="142" y="20" width="20" height="20" fill="#E89A1F" stroke="#1B2236" stroke-width="2"/>
+          <!-- Down to pump -->
+          <line x1="130" y1="40" x2="116" y2="50" stroke="#1B2236" stroke-width="1.5"/>
+          <line x1="152" y1="40" x2="116" y2="55" stroke="#1B2236" stroke-width="1.5"/>
+          <!-- Pump to chamber -->
+          <line x1="116" y1="60" x2="135" y2="85" stroke="#1B2236" stroke-width="2"/>
+          <!-- Chamber + nozzle -->
+          <path d="M 135 80 L 155 80 L 168 70 L 195 80 L 195 112 L 168 102 L 155 112 L 135 112 Z" fill="#E0578E" stroke="#1B2236" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="stats">
+          <div class="stat-row"><span class="stat-label">Iₛₚ</span><span class="stat-val">~310 s</span></div>
+          <div class="stat-row"><span class="stat-label">Pressure</span><span class="stat-val">moderate (~100 bar)</span></div>
+          <div class="stat-row"><span class="stat-label">Complexity</span><span class="stat-val">software-heavy</span></div>
+          <div class="stat-row"><span class="stat-label">Reliability</span><span class="stat-val">★★★★ (new)</span></div>
+        </div>
+        <p class="line">Skip the turbine entirely. <strong>An electric motor spins the pump</strong>, powered by a (heavy) battery pack that's jettisoned mid-burn. Simpler to control, easier to throttle, but pays a mass penalty.</p>
+        <p class="eg">Used in: Rutherford (Rocket Lab Electron)</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============== CHAPTER 4 — Propellants ============== -->
+<section class="section">
+  <p class="section-eyebrow">Chapter 4 — what we burn</p>
+  <h2>Pick your poison</h2>
+  <p class="lede">Every propellant choice is a four-way trade between <strong>performance, density, storability, and handling</strong>. No single choice wins on all four — which is why we've used a different one every decade.</p>
+
+  <div class="prop-table">
+    <div class="prop-row header">
+      <div class="prop-cell">Propellant</div>
+      <div class="prop-cell">Iₛₚ (vac)</div>
+      <div class="prop-cell">Density</div>
+      <div class="prop-cell">Notes</div>
+    </div>
+    <div class="prop-row lox-rp1">
+      <div class="prop-cell"><span class="prop-name">LOX / RP-1<span class="sub">oxygen + kerosene</span></span></div>
+      <div class="prop-cell"><span class="prop-isp"><span class="label">vac Iₛₚ</span>~340 s</span></div>
+      <div class="prop-cell"><span class="prop-rho"><span class="label">density</span>~1030 kg/m³</span></div>
+      <div class="prop-cell prop-notes">Workhorse for half a century. Dense (small tanks), room-temperature fuel, manageable LOX. Coking deposits in cooling channels limits reuse.</div>
+    </div>
+    <div class="prop-row lox-lh2">
+      <div class="prop-cell"><span class="prop-name">LOX / LH₂<span class="sub">oxygen + hydrogen</span></span></div>
+      <div class="prop-cell"><span class="prop-isp"><span class="label">vac Iₛₚ</span>~450 s</span></div>
+      <div class="prop-cell"><span class="prop-rho"><span class="label">density</span>~360 kg/m³</span></div>
+      <div class="prop-cell prop-notes">Best Iₛₚ available. But LH₂ is at −253 °C, fills enormous tanks, and leaks through everything. Reserved for upper stages and missions where every second of Iₛₚ counts.</div>
+    </div>
+    <div class="prop-row lox-ch4">
+      <div class="prop-cell"><span class="prop-name">LOX / CH₄<span class="sub">oxygen + methane</span></span></div>
+      <div class="prop-cell"><span class="prop-isp"><span class="label">vac Iₛₚ</span>~360 s</span></div>
+      <div class="prop-cell"><span class="prop-rho"><span class="label">density</span>~830 kg/m³</span></div>
+      <div class="prop-cell prop-notes">The modern darling. Cleaner than RP-1, denser than LH₂, both cryogens at similar temperatures (simpler plumbing). Makeable on Mars from CO₂ and water.</div>
+    </div>
+    <div class="prop-row solid">
+      <div class="prop-cell"><span class="prop-name">Solid<span class="sub">APCP composite</span></span></div>
+      <div class="prop-cell"><span class="prop-isp"><span class="label">vac Iₛₚ</span>~270 s</span></div>
+      <div class="prop-cell"><span class="prop-rho"><span class="label">density</span>~1800 kg/m³</span></div>
+      <div class="prop-cell prop-notes">Pre-mixed fuel and oxidiser as a rubbery cast. Highest density of all. Light it once, you can't throttle, throttle down, or shut off. Boosters and ICBMs.</div>
+    </div>
+    <div class="prop-row hyper">
+      <div class="prop-cell"><span class="prop-name">Hypergolic<span class="sub">N₂O₄ + hydrazines</span></span></div>
+      <div class="prop-cell"><span class="prop-isp"><span class="label">vac Iₛₚ</span>~330 s</span></div>
+      <div class="prop-cell"><span class="prop-rho"><span class="label">density</span>~1200 kg/m³</span></div>
+      <div class="prop-cell prop-notes">Ignite on contact — no ignition system, ever. Storable at room temperature. The reason: extraordinarily toxic. Used where reliability and storage trump everything else.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== CHAPTER 5 — Engine Cooling ============== -->
+<section class="section">
+  <p class="section-eyebrow">Chapter 5 — how the engine doesn't melt</p>
+  <h2>3000 °C inside, room temperature outside</h2>
+  <p class="lede">A liquid rocket combustion chamber runs hotter than the melting point of every material it's made of. The fact that it doesn't melt is the most interesting thermal-engineering problem in aerospace.</p>
+
+  <div class="thermal-wrap">
+    <svg viewBox="0 0 720 220" xmlns="http://www.w3.org/2000/svg">
+      <!-- Combustion chamber + nozzle profile -->
+      <path d="M 80 60 L 280 60 L 350 110 L 600 60 L 600 160 L 350 110 L 280 160 L 80 160 Z" fill="#FFE0D6" stroke="#1B2236" stroke-width="3"/>
+      <!-- Heat in -->
+      <text x="180" y="115" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="18" fill="#F86A4C">3,300 °C</text>
+      <text x="180" y="135" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#1B2236">combustion</text>
+      <!-- Regen cooling channels (top) -->
+      <g stroke="#1E9999" stroke-width="2.5" fill="none" stroke-linecap="round">
+        <path d="M 80 50 Q 90 45 100 50 Q 110 55 120 50 Q 130 45 140 50 Q 150 55 160 50 Q 170 45 180 50 Q 190 55 200 50 Q 210 45 220 50 Q 230 55 240 50 Q 250 45 260 50 Q 270 55 280 50 L 350 100"/>
+        <path d="M 350 100 L 420 53 Q 430 48 440 53 Q 450 58 460 53 Q 470 48 480 53 Q 490 58 500 53 Q 510 48 520 53 Q 530 58 540 53 Q 550 48 560 53 Q 570 58 580 53 Q 590 48 600 53"/>
+      </g>
+      <!-- Regen channels (bottom mirror) -->
+      <g stroke="#1E9999" stroke-width="2.5" fill="none" stroke-linecap="round">
+        <path d="M 80 170 Q 90 175 100 170 Q 110 165 120 170 Q 130 175 140 170 Q 150 165 160 170 Q 170 175 180 170 Q 190 165 200 170 Q 210 175 220 170 Q 230 165 240 170 Q 250 175 260 170 Q 270 165 280 170 L 350 120"/>
+        <path d="M 350 120 L 420 167 Q 430 172 440 167 Q 450 162 460 167 Q 470 172 480 167 Q 490 162 500 167 Q 510 172 520 167 Q 530 162 540 167 Q 550 172 560 167 Q 570 162 580 167 Q 590 172 600 167"/>
+      </g>
+      <!-- Cold fuel arrow IN -->
+      <line x1="630" y1="50" x2="600" y2="55" stroke="#1E9999" stroke-width="3" stroke-linecap="round"/>
+      <polygon points="608,49 600,55 608,61" fill="#1E9999"/>
+      <text x="660" y="44" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#1E9999" font-weight="bold">cold fuel</text>
+      <text x="660" y="58" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#1B2236">in</text>
+      <!-- Hot fuel arrow OUT -->
+      <line x1="80" y1="40" x2="50" y2="35" stroke="#F86A4C" stroke-width="3" stroke-linecap="round"/>
+      <polygon points="58,29 50,35 58,41" fill="#F86A4C"/>
+      <text x="35" y="29" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#F86A4C" font-weight="bold">hot fuel</text>
+      <text x="35" y="43" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#1B2236">to chamber</text>
+      <!-- Wall labels -->
+      <text x="350" y="195" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#1B2236">cooling channels wrap the entire chamber + nozzle</text>
+    </svg>
+
+    <div class="thermal-grid">
+      <div class="thermal-mini coral">
+        <h4>Regenerative cooling</h4>
+        <p>Pump the cryogenic fuel through hundreds of tiny channels in the chamber wall <em>before</em> it gets burned. The fuel absorbs the heat, the wall stays cool, and the now-warm fuel burns more readily. Nothing wasted.</p>
+        <span class="eg-line">Used in: Merlin, RS-25, Raptor</span>
+      </div>
+      <div class="thermal-mini mustard">
+        <h4>Film cooling</h4>
+        <p>Inject a thin layer of cool fuel along the inner wall, so the hot gas never quite touches the metal. Less efficient (some fuel doesn't burn well), but a forgiving safety margin for the hottest spots.</p>
+        <span class="eg-line">Used in: F-1, many modern engines</span>
+      </div>
+      <div class="thermal-mini teal">
+        <h4>Ablative cooling</h4>
+        <p>Line the chamber with a material that's <em>supposed</em> to slowly burn away. The vaporising surface absorbs the heat and carries it out the nozzle. Single-use, but no plumbing.</p>
+        <span class="eg-line">Used in: many small upper stages, RS-68 nozzle</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== CHAPTER 6 — Re-entry ============== -->
+<section class="section">
+  <p class="section-eyebrow">Chapter 6 — the ride home</p>
+  <h2>Coming back is harder than going up</h2>
+  <p class="lede">A returning spacecraft hits the upper atmosphere at ~7.8 km/s. All that <strong>kinetic energy has to go somewhere</strong> — and "somewhere" is mostly heat. Re-entry thermal protection is one of the great success stories of materials engineering.</p>
+
+  <div class="thermal-wrap">
+    <svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg">
+      <!-- Capsule shape -->
+      <g transform="translate(360, 130)">
+        <!-- Heat shield (blunt face, glowing) -->
+        <path d="M -50 30 Q -45 50 0 55 Q 45 50 50 30 L 50 -20 L -50 -20 Z" fill="#1B2236" stroke="#1B2236" stroke-width="2.5"/>
+        <!-- Glowing shock layer -->
+        <ellipse cx="0" cy="58" rx="60" ry="12" fill="#F86A4C" opacity="0.7"/>
+        <ellipse cx="0" cy="64" rx="48" ry="6" fill="white" opacity="0.6"/>
+        <!-- Capsule back -->
+        <path d="M -50 -20 L -30 -50 L 30 -50 L 50 -20 Z" fill="#E0578E" stroke="#1B2236" stroke-width="2.5"/>
+        <!-- Window -->
+        <circle cx="0" cy="-32" r="6" fill="#4862D3" stroke="#1B2236" stroke-width="1.5"/>
+      </g>
+
+      <!-- Shock wave -->
+      <path d="M 290 195 Q 360 220 430 195" stroke="#F86A4C" stroke-width="3" fill="none" opacity="0.5" stroke-dasharray="6 4"/>
+      <path d="M 270 215 Q 360 245 450 215" stroke="#F86A4C" stroke-width="2.5" fill="none" opacity="0.4" stroke-dasharray="4 4"/>
+
+      <!-- Hot trail behind -->
+      <g opacity="0.6">
+        <path d="M 320 110 Q 250 105 200 115 Q 150 125 100 130" stroke="#F86A4C" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M 320 130 Q 250 130 200 140 Q 150 150 100 155" stroke="#E89A1F" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </g>
+
+      <!-- Velocity arrow -->
+      <line x1="100" y1="50" x2="290" y2="130" stroke="#7B4FCB" stroke-width="4" stroke-linecap="round"/>
+      <polygon points="280,124 296,134 282,142" fill="#7B4FCB"/>
+      <text x="170" y="78" font-family="Fredoka" font-weight="600" font-size="16" fill="#7B4FCB">7.8 km/s</text>
+      <text x="170" y="98" font-family="JetBrains Mono" font-size="11" fill="#1B2236">≈ Mach 25</text>
+
+      <!-- Temperature label -->
+      <text x="450" y="230" font-family="Fredoka" font-weight="700" font-size="20" fill="#F86A4C">~1,700 °C</text>
+      <text x="450" y="248" font-family="JetBrains Mono" font-size="10" fill="#1B2236">heat shield surface</text>
+
+      <!-- Arrows showing heat radiating -->
+      <g stroke="#F86A4C" stroke-width="2" fill="none">
+        <line x1="360" y1="200" x2="360" y2="220" />
+        <line x1="335" y1="200" x2="325" y2="220" />
+        <line x1="385" y1="200" x2="395" y2="220" />
+      </g>
+    </svg>
+
+    <div class="thermal-grid">
+      <div class="thermal-mini coral">
+        <h4>Ablators (the classic)</h4>
+        <p>The Apollo capsule's heat shield was a phenolic resin that <em>melted, charred, and vaporised away</em> on entry, carrying the heat with it. Lost about 1 cm thickness on the Moon return — and saved the crew.</p>
+        <span class="eg-line">Apollo, Orion, Crew Dragon</span>
+      </div>
+      <div class="thermal-mini mustard">
+        <h4>Tiles (the Shuttle's bet)</h4>
+        <p>Silica tiles so light a stiff breeze could blow them away — but they could be glowing red on top while you held them cool by hand. Reusable, but each one was bespoke and the inspection burden was enormous.</p>
+        <span class="eg-line">Space Shuttle (1981–2011)</span>
+      </div>
+      <div class="thermal-mini teal">
+        <h4>Steel + sweat (Starship)</h4>
+        <p>SpaceX is trying something new: bare stainless steel on the windward side (steel handles ~1500 °C briefly), plus ceramic tiles where it gets worst. Reusable, simpler than tiles alone, and cheap.</p>
+        <span class="eg-line">Starship (in flight test now)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== CHAPTER 7 — Hall of Fame ============== -->
+<section class="section">
+  <p class="section-eyebrow">Chapter 7 — the greats</p>
+  <h2>Hall of fame</h2>
+  <p class="lede">Six rockets that defined their eras. Each one taught the industry something it didn't know before — and changed what counted as "possible."</p>
+
+  <div class="rockets-grid">
+    <div class="rocket-card mustard">
+      <svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 50 8 L 60 30 L 60 100 L 70 110 L 30 110 L 40 100 L 40 30 Z" fill="white" stroke="#1B2236" stroke-width="2.5"/>
+        <path d="M 50 8 L 60 30 L 40 30 Z" fill="#1B2236"/>
+        <rect x="42" y="40" width="16" height="3" fill="#1B2236"/>
+        <text x="50" y="60" text-anchor="middle" font-family="JetBrains Mono" font-size="6" fill="#1B2236">USA</text>
+        <path d="M 40 100 L 26 116 L 40 110 Z" fill="#E89A1F" stroke="#1B2236" stroke-width="2"/>
+        <path d="M 60 100 L 74 116 L 60 110 Z" fill="#E89A1F" stroke="#1B2236" stroke-width="2"/>
+      </svg>
+      <p class="r-name">Saturn V</p>
+      <p class="r-org">NASA · 1967–1973</p>
+      <p class="r-fact">The only rocket that has flown humans beyond Earth orbit. Still the most powerful operational rocket of the 20th century.</p>
+    </div>
+
+    <div class="rocket-card blue">
+      <svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 50 12 L 58 30 L 58 100 L 65 112 L 35 112 L 42 100 L 42 30 Z" fill="white" stroke="#1B2236" stroke-width="2.5"/>
+        <path d="M 50 12 L 58 30 L 42 30 Z" fill="#4862D3"/>
+        <line x1="42" y1="80" x2="58" y2="80" stroke="#1B2236" stroke-width="1.5"/>
+      </svg>
+      <p class="r-name">Falcon 9</p>
+      <p class="r-org">SpaceX · 2010–</p>
+      <p class="r-fact">The first orbital rocket to land its booster intact and re-fly it. Drove launch costs down by ~10× and made reuse the new normal.</p>
+    </div>
+
+    <div class="rocket-card coral">
+      <svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 50 6 L 64 28 L 64 100 L 72 116 L 28 116 L 36 100 L 36 28 Z" fill="#E2E4EA" stroke="#1B2236" stroke-width="2.5"/>
+        <path d="M 50 6 L 64 28 L 36 28 Z" fill="#1B2236"/>
+        <line x1="36" y1="60" x2="64" y2="60" stroke="#1B2236" stroke-width="1.5"/>
+        <rect x="44" y="68" width="12" height="20" rx="2" fill="#F86A4C" stroke="#1B2236" stroke-width="1.5"/>
+      </svg>
+      <p class="r-name">Starship</p>
+      <p class="r-org">SpaceX · 2023–</p>
+      <p class="r-fact">120 m tall, fully reusable, methane-fuelled. If it works, it changes what humans can carry to space by an order of magnitude.</p>
+    </div>
+
+    <div class="rocket-card purple">
+      <svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+        <!-- Shuttle stack: orange tank, two SRBs, orbiter -->
+        <rect x="44" y="20" width="14" height="80" rx="2" fill="#E89A1F" stroke="#1B2236" stroke-width="2"/>
+        <path d="M 51 14 L 58 20 L 44 20 Z" fill="#E89A1F" stroke="#1B2236" stroke-width="2"/>
+        <rect x="34" y="35" width="9" height="65" fill="white" stroke="#1B2236" stroke-width="2"/>
+        <rect x="59" y="35" width="9" height="65" fill="white" stroke="#1B2236" stroke-width="2"/>
+        <!-- Orbiter on side -->
+        <path d="M 58 50 L 78 53 L 82 65 L 78 78 L 58 80 Z" fill="white" stroke="#1B2236" stroke-width="2"/>
+        <rect x="64" y="60" width="5" height="3" fill="#4862D3"/>
+      </svg>
+      <p class="r-name">Space Shuttle</p>
+      <p class="r-org">NASA · 1981–2011</p>
+      <p class="r-fact">A spaceplane that flew 135 missions, built the ISS, and gave the world its most ambitious (and cautionary) lesson in partial reusability.</p>
+    </div>
+
+    <div class="rocket-card teal">
+      <svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+        <!-- Soyuz: clustered first stage with cones around middle -->
+        <path d="M 50 8 L 60 26 L 60 80 L 70 112 L 30 112 L 40 80 L 40 26 Z" fill="white" stroke="#1B2236" stroke-width="2.5"/>
+        <path d="M 50 8 L 60 26 L 40 26 Z" fill="#F86A4C"/>
+        <path d="M 38 50 L 24 75 L 30 110 Z" fill="white" stroke="#1B2236" stroke-width="2"/>
+        <path d="M 62 50 L 76 75 L 70 110 Z" fill="white" stroke="#1B2236" stroke-width="2"/>
+      </svg>
+      <p class="r-name">Soyuz</p>
+      <p class="r-org">USSR / Russia · 1966–</p>
+      <p class="r-fact">The most-flown orbital launcher in history, with ~2000 launches. For nine years it was the only ride to the ISS for any human.</p>
+    </div>
+
+    <div class="rocket-card pink">
+      <svg viewBox="0 0 100 130" xmlns="http://www.w3.org/2000/svg">
+        <!-- Electron: small, slim -->
+        <path d="M 50 10 L 55 26 L 55 102 L 62 116 L 38 116 L 45 102 L 45 26 Z" fill="white" stroke="#1B2236" stroke-width="2.5"/>
+        <path d="M 50 10 L 55 26 L 45 26 Z" fill="#E0578E"/>
+        <rect x="46" y="60" width="8" height="3" fill="#1B2236"/>
+      </svg>
+      <p class="r-name">Electron</p>
+      <p class="r-org">Rocket Lab · 2018–</p>
+      <p class="r-fact">First orbital rocket with 3D-printed engines and electric pump cycle. Proved small launchers had a real market.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer>
+  <div class="stamp">rocket 101 · v1</div>
+  <p>A picture book, not a textbook. For the textbook version: Sutton &amp; Biblarz, <em>Rocket Propulsion Elements</em>. For the soul of it: any launch video, with the sound on.</p>
+</footer>
+
+</div>
+</body>
+</html>
